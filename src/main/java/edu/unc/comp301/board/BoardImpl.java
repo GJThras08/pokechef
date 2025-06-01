@@ -75,7 +75,51 @@ public class BoardImpl implements Board {
 
     @Override
     public String toString() {
-        return "";
+        String output = "";
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
+                Piece piece = board[row][col];
+                if (piece == null) {
+                    output += ".";
+                } else {
+                    output += piece.toString();
+                }
+                output += " ";
+            }
+            output += "\n";
+        }
+        return output;
     }
 
+    public void movePlayer(int drow, int dcol) {
+        Posn playerPos = null;
+        Player player = null;
+        for (int row = 0; row <= height; row++) {
+            for (int col = 0; col <= width; col++) {
+                Piece piece = board[row][col];
+                if (piece instanceof Player) {
+                    playerPos = new Posn(row, col);
+                    player = (Player) piece;
+                    break;
+                }
+            }
+            if (playerPos != null) break;
+        }
+        if (playerPos == null) {
+            return;
+        }
+        int newRow = playerPos.getRow() + drow;
+        int newCol = playerPos.getCol() + dcol;
+        if (newRow < 0 || newRow >= height || newCol < 0 || newCol >= width) {
+            return;
+        }
+
+        Piece target = board[newRow][newCol];
+        if (target instanceof Obstacle) {
+            return;
+        }
+        board[playerPos.getRow()][playerPos.getCol()] = null;
+        board[newRow][newCol] = (Piece) player;
+        ((Piece) player).setPosn(new Posn(newRow, newCol));
+    }
 }
