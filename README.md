@@ -1,5 +1,5 @@
-# [Project Title]
-Authors: [Your Name]  
+# PokeChef
+Authors: Giovanni and Zara
 
 ---
 
