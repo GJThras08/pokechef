@@ -4,6 +4,7 @@ import edu.unc.comp301.pieces.piece_classes.*;
 import edu.unc.comp301.pieces.requirements.*;
 import edu.unc.comp301.pieces.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -107,25 +108,72 @@ public class BoardImpl implements Board {
             if (playerPos != null) break;
         }
         if (playerPos == null) {
-            return null;
+            return new CollisionEvent(0, CollisionEvent.Result.NONE);
         }
         int newRow = playerPos.getRow() + drow;
         int newCol = playerPos.getCol() + dcol;
+
+        // check bounds
         if (newRow < 0 || newRow >= height || newCol < 0 || newCol >= width) {
-            return new CollisionEvent(0, );
+            return new CollisionEvent(0, CollisionEvent.Result.NONE);
         }
 
         Piece target = board[newRow][newCol];
         if (target instanceof Obstacle) {
-            return;
+            return new CollisionEvent(0, CollisionEvent.Result.SHOT);
         }
         board[playerPos.getRow()][playerPos.getCol()] = null;
         board[newRow][newCol] = (Piece) player;
         ((Piece) player).setPosn(new Posn(newRow, newCol));
+        return new CollisionEvent(0, CollisionEvent.Result.CONTINUE);
     }
 
     @Override
-    public CollisionEvent moveEnemy() {
+    public CollisionEvent moveEnemies() {
+        List<MyEnemy> enemies = new ArrayList<>();
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
+                Piece piece = board[row][col];
+                if (piece instanceof MyEnemy) {
+                    enemies.add((MyEnemy) piece);
+                }
+            }
+        }
+        Random rand = new Random();
+        for (MyEnemy enemy : enemies) {
+            Posn oldPos = enemy.getPosn();
+            int row = oldPos.getRow();
+            int col = oldPos.getCol();
 
+            // 0 = up, 1 = down, 2 = left, 3 = right
+            int dir = rand.nextInt(4);
+            int drow = 0;
+            int dcol = 0;
+            switch (dir) {
+                case 0: drow = -1; break;
+                case 1: drow = +1; break;
+                case 2: dcol = -1; break;
+                case 3: dcol = +1; break;
+            }
+            int newRow = row + drow;
+            int newCol = col + dcol;
+            if (newRow < 0 || newRow >= height || newCol < 0 || newCol >= width) {
+                continue;
+            }
+            Piece target = board[newRow][newCol];
+            if (target instanceof MyObstacle || target instanceof MyEnemy) {
+                continue;
+            }
+            if (target instanceof Player) {
+                board[row][col] = null;
+                board[newRow][newCol] = enemy;
+                enemy.setPosn(new Posn(newRow, newCol));
+                return new CollisionEvent(0, CollisionEvent.Result.SHOT);
+            }
+            board[row][col] = null;
+            board[newRow][newCol] = enemy;
+            enemy.setPosn(new Posn(newRow, newCol));
+        }
+        return new CollisionEvent(0, CollisionEvent.Result.NONE);
     }
 }
