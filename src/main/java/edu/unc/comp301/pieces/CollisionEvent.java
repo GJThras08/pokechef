@@ -20,6 +20,8 @@ public class CollisionEvent {
   public enum Result {
     CONTINUE,
     GAME_OVER,
-    NEXT_LEVEL
+    NEXT_LEVEL,
+    NONE,
+    SHOT,
   }
 }
