@@ -72,4 +72,10 @@ public class BoardImpl implements Board {
             }
         }
     }
+
+    @Override
+    public String toString() {
+        return "";
+    }
+
 }

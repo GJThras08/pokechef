@@ -9,7 +9,7 @@ import edu.unc.comp301.pieces.requirements.*;
 public class MyPlayerZara extends APiece implements Player, MovablePiece {
     private int required_points;
     public MyPlayerZara() {
-        super("Gio", "resources/gio.png");
+        super("Zara", "resources/Zara.png");
         this.setRequired_points(0);
         this.setPosn(null);
     }
