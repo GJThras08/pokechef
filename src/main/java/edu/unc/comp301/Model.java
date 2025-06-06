@@ -34,6 +34,7 @@ public interface Model extends Subject {
 
   enum STATUS {
     END_GAME,
-    IN_PROGRESS
+    IN_PROGRESS,
+    GAME_OVER
   }
 }

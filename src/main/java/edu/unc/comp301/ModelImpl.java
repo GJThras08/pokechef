@@ -1,52 +1,70 @@
 package edu.unc.comp301;
 
 import edu.unc.comp301.Model;
+import edu.unc.comp301.board.Board;
+import edu.unc.comp301.board.BoardImpl;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.pieces.Piece;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static edu.unc.comp301.Model.STATUS.GAME_OVER;
+
 public class ModelImpl implements Model{
     List<Observer> views = new ArrayList<>();
+    private Board board;
+    private int width;
+    private int height;
+    private int curScore;
+    private int highScore;
+    private int level;
+    private STATUS status;
 
-    public ModelImpl() {
 
+    public ModelImpl(int width, int height) {
+        this.width = width;
+        this.height = height;
+        board = new BoardImpl(width, height);
+        this.curScore = 0;
+        this.highScore = 0;
+        this.level = 0;
+        this.status = GAME_OVER;
     }
 
     @Override
     public int getWidth() {
-        return 0;
+        return board.getWidth();
     }
 
     @Override
     public int getHeight() {
-        return 0;
+        return board.getHeight();
     }
 
     @Override
     public int getCurScore() {
-        return 0;
+        return curScore;
     }
 
     @Override
     public int getHighScore() {
-        return 0;
+        return highScore;
     }
 
     @Override
     public int getLevel() {
-        return 0;
+        return level;
     }
 
     @Override
     public Piece get(Posn p) {
-        return null;
+        return board.get(p);
     }
 
     @Override
     public STATUS getStatus() {
-        return null;
+        return status;
     }
 
     @Override
