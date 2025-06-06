@@ -1,14 +1,19 @@
-package edu.unc.comp301.model;
+package edu.unc.comp301;
 
-import edu.unc.comp301.model.board.Posn;
-import edu.unc.comp301.model.pieces.Piece;
-
+import edu.unc.comp301.Model;
+import edu.unc.comp301.board.Posn;
+import edu.unc.comp301.pieces.Piece;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ModelImpl implements Model{
     List<Observer> views = new ArrayList<>();
+
+    public ModelImpl() {
+
+    }
+
     @Override
     public int getWidth() {
         return 0;

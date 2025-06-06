@@ -1,7 +1,7 @@
 package edu.unc.comp301.controller;
 
 
-import edu.unc.comp301.model.Model;
+import edu.unc.comp301.Model;
 
 public class ControllerImpl implements Controller {
   private final Model model;

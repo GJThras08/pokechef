@@ -1,8 +1,9 @@
 package edu.unc.comp301.view;
 
+import edu.unc.comp301.Model;
 import edu.unc.comp301.controller.Controller;
-import edu.unc.comp301.model.Model;
-import edu.unc.comp301.model.Observer;
+import edu.unc.comp301.Model;
+import edu.unc.comp301.Observer;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
@@ -21,7 +22,7 @@ public class View implements FXComponent, Observer {
     this.stage = stage;
   }
 
-  @Override
+    @Override
   public Parent render() {
 
     StackPane layout = new StackPane();

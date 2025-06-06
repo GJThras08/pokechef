@@ -1,8 +1,8 @@
-package edu.unc.comp301.model;
+package edu.unc.comp301;
 
 
-import edu.unc.comp301.model.board.Posn;
-import edu.unc.comp301.model.pieces.Piece;
+import edu.unc.comp301.board.Posn;
+import edu.unc.comp301.pieces.Piece;
 
 public interface Model extends Subject {
   int getWidth();
