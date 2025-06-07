@@ -179,10 +179,9 @@ public class ModelImpl implements Model{
 
     @Override
     public void endGame() {
-        status = GAME_OVER;
-        //if (curScore > highScore) {
-          //  highScore = curScore;
-        //}
+        if (level == 3 && curScore == requiredScore) {
+            status = GAME_OVER;
+        }
     }
 
     @Override
