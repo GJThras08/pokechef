@@ -26,7 +26,7 @@ public class ModelImpl implements Model{
     private int requiredScore;
     private int level;
     private STATUS status;
-
+    private MyPlayerGio player;
 
     public ModelImpl(int width, int height) {
         this.width = width;
@@ -80,6 +80,7 @@ public class ModelImpl implements Model{
 
         if (level == 1) {
             board = new BoardImpl(width, height);
+            player = board.getPlayer();
 
             int lvl1_health = 1;
             int lvl1_attackPower = 1;

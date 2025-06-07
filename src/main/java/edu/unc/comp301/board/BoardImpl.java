@@ -13,6 +13,7 @@ public class BoardImpl implements Board {
     private int height;
     private Piece[][] board;
     private Posn posn;
+    private MyPlayerGio player;
 
     public BoardImpl(int width, int height) {
         this.width = width;
@@ -45,7 +46,6 @@ public class BoardImpl implements Board {
         }
 
         //Required Pieces: Player, Enemy, Treasure, Obstacle
-        MyPlayerGio player = new MyPlayerGio();
         board[400][225] = player;
         for (int i = 0; i < enemies.size(); i++) {
             randomizePlacement(enemies.get(i));
@@ -70,6 +70,10 @@ public class BoardImpl implements Board {
                 tester = false;
             }
         }
+    }
+
+    public MyPlayerGio getPlayer() {
+        return this.player;
     }
 
     @Override
