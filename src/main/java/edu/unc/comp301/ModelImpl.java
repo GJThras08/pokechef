@@ -191,20 +191,16 @@ public class ModelImpl implements Model{
         status = GAME_OVER;
     }
 
-    public boolean isWon() {
+    public void isWon() {
         if (level == 3 && curScore == requiredScore) {
             endGame();
-            return true;
         }
-        return false;
     }
 
-    public boolean isLost() {
+    public void isLost() {
         if (player.getHealth() <= 0) {
             endGame();
-            return true;
         }
-        return false;
     }
 
     @Override
