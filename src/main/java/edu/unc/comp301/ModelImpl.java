@@ -194,7 +194,7 @@ public class ModelImpl implements Model{
     public void moveUp() {
         CollisionEvent event = board.moveHero(-1, 0);
         if (event.getResults() == ATTACKED) {
-
+            player.setHealth(player.getHealth() -1);
         }
     }
 
@@ -202,7 +202,7 @@ public class ModelImpl implements Model{
     public void moveDown() {
         CollisionEvent event = board.moveHero(1, 0);
         if (event.getResults() == ATTACKED) {
-
+            player.setHealth(player.getHealth() -1);
         }
     }
 
@@ -210,7 +210,7 @@ public class ModelImpl implements Model{
     public void moveLeft() {
         CollisionEvent event = board.moveHero(0, -1);
         if (event.getResults() == ATTACKED) {
-
+            player.setHealth(player.getHealth() -1);
         }
     }
 
@@ -218,7 +218,7 @@ public class ModelImpl implements Model{
     public void moveRight() {
         CollisionEvent event = board.moveHero(0, 1);
         if (event.getResults() == ATTACKED) {
-
+            player.setHealth(player.getHealth() -1);
         }
     }
 
