@@ -26,6 +26,7 @@ public class View implements FXComponent, Observer {
   public Parent render() {
 
     StackPane layout = new StackPane();
+    stage.setTitle("PokeChef");
     Label label = new Label("Hello World");
     layout.getChildren().add(label);
     return layout;
