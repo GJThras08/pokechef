@@ -10,4 +10,7 @@ public class MyObstacle extends APiece implements Obstacle {
         super(obstacleType.toString(), obstacleType.getFilePath());
         this.obstacleType = obstacleType;
     }
+    public MyObstacle() {
+        super("Default Obstacle", "/rock.png");
+    }
 }
