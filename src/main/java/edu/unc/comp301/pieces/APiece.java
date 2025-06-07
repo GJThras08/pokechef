@@ -4,8 +4,8 @@ package edu.unc.comp301.pieces;
 import edu.unc.comp301.board.Posn;
 
 public abstract class APiece implements Piece {
-  private final String name;
-  private final String resourcePath;
+  private String name;
+  private String resourcePath;
   private Posn position;
 
   public APiece(String name, String resourcePath) {
@@ -18,10 +18,17 @@ public abstract class APiece implements Piece {
     return resourcePath;
   }
 
+  public void setResourcePath(String resourcePath) {
+    this.resourcePath = resourcePath;
+  }
+
   public String getName() {
     return this.name;
   }
 
+  public void setName(String name) {
+    this.name = name;
+  }
   @Override
   public Posn getPosn() {
     return position;

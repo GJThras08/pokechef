@@ -6,6 +6,8 @@ import edu.unc.comp301.board.BoardImpl;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.piece_classes.*;
+import edu.unc.comp301.pieces.requirements.Enemy;
+import jdk.nio.mapmode.ExtendedMapMode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,10 +78,10 @@ public class ModelImpl implements Model{
         level = 1;
 
         if (level == 1) {
-            IngredientType lettuce = IngredientType.LETTUCE;
+            EnemyType lettuce = EnemyType.LETTUCE;
             MyEnemy evilLettuce = new MyEnemy(100, lettuce);
 
-            IngredientType tomato = IngredientType.TOMATO;
+            EnemyType tomato = EnemyType.TOMATO;
             MyEnemy evilTomato = new MyEnemy(100, tomato);
 
             ObstacleType tree = ObstacleType.TREE;
@@ -89,13 +91,13 @@ public class ModelImpl implements Model{
             // should call updateViews() but i'm confused
         }
         if (level == 2) {
-            IngredientType beef = IngredientType.BEEF;
+            EnemyType beef = EnemyType.BEEF;
             MyEnemy evilBeef = new MyEnemy(150, beef);
 
-            IngredientType buns = IngredientType.BUNS;
+            EnemyType buns = EnemyType.BUNS;
             MyEnemy evilBuns = new MyEnemy(150, buns);
 
-            IngredientType lettuce = IngredientType.LETTUCE;
+            EnemyType lettuce = EnemyType.LETTUCE;
             MyEnemy evilLettuce = new MyEnemy(150, lettuce);
 
             ObstacleType snowyTree = ObstacleType.SNOWY_TREE;
@@ -105,16 +107,16 @@ public class ModelImpl implements Model{
             MyObstacle rock2 = new MyObstacle(rock);
         }
         if (level == 3) {
-            IngredientType cinnamon = IngredientType.CINNAMON;
+            EnemyType cinnamon = EnemyType.CINNAMON;
             MyEnemy evilCinnamon = new MyEnemy(200, cinnamon);
 
-            IngredientType flour = IngredientType.FLOUR;
+            EnemyType flour = EnemyType.FLOUR;
             MyEnemy evilFlour = new MyEnemy(200, flour);
 
-            IngredientType egg = IngredientType.EGG;
+            EnemyType egg = EnemyType.EGG;
             MyEnemy evilEgg = new MyEnemy(200, egg);
 
-            IngredientType sugar = IngredientType.SUGAR;
+            EnemyType sugar = EnemyType.SUGAR;
             MyEnemy evilSugar = new MyEnemy(200, sugar);
 
             ObstacleType firePit = ObstacleType.FIRE_PIT;
