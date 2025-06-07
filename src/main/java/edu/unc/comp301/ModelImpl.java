@@ -25,7 +25,7 @@ public class ModelImpl implements Model{
     private int height;
     private int curScore;
     private int requiredScore;
-    private int level = 1;
+    private int level;
     private STATUS status;
     private MyPlayerGio player;
 
@@ -34,7 +34,7 @@ public class ModelImpl implements Model{
         this.height = height;
         this.curScore = 0;
         this.requiredScore = 0;
-        this.level = 0;
+        this.level = 1;
         this.status = GAME_OVER;
     }
 

@@ -32,6 +32,10 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
         return health;
     }
 
+    public EnemyType getType() {
+        return getType();
+    }
+
     @Override
     public CollisionEvent collide(Piece other) {
         if (other == null) {

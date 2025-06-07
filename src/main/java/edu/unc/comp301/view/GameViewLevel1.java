@@ -1,13 +1,17 @@
 package edu.unc.comp301.view;
 
 import edu.unc.comp301.Model;
+import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.controller.Controller;
+import edu.unc.comp301.pieces.Piece;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 public class GameViewLevel1 implements FXComponent{
 
     private final Controller pc;
@@ -29,6 +33,7 @@ public class GameViewLevel1 implements FXComponent{
         pane.setFocusTraversable(true);
         pane.requestFocus();
 
+
         pane.setOnKeyPressed((KeyEvent evt) -> {
             KeyCode code = evt.getCode();
             switch (code) {
@@ -43,4 +48,6 @@ public class GameViewLevel1 implements FXComponent{
 
         return pane;
     }
+
+
 }
