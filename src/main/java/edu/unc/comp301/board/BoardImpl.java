@@ -37,7 +37,7 @@ public class BoardImpl implements Board {
     }
 
     //Init
-    public void init(int enemies, int treasures, int walls) {
+    public void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> obstacles) {
         for (int i = 0; i < this.height; i++) {
             for (int j = 0; j < this.width; j++) {
                 board[i][j] = null;
@@ -46,14 +46,11 @@ public class BoardImpl implements Board {
 
         //Required Pieces: Player, Enemy, Treasure, Obstacle
         randomizePlacement(new MyPlayerGio());
-        for (int i = 0; i < enemies; i++) {
-            randomizePlacement(new MyEnemy());
+        for (int i = 0; i < enemies.size(); i++) {
+            randomizePlacement(enemies.get(i));
         }
-        for (int i = 0; i < treasures; i++) {
-            randomizePlacement(new MyTreasure());
-        }
-        for (int i = 0; i < walls; i++) {
-            randomizePlacement(new MyObstacle());
+        for (int i = 0; i < obstacles.size(); i++) {
+            randomizePlacement(obstacles.get(i));
         }
     }
 

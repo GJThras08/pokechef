@@ -29,7 +29,6 @@ public class ModelImpl implements Model{
     public ModelImpl(int width, int height) {
         this.width = width;
         this.height = height;
-        board = new BoardImpl(width, height);
         this.curScore = 0;
         this.highScore = 0;
         this.level = 0;
@@ -78,6 +77,8 @@ public class ModelImpl implements Model{
         level = 1;
 
         if (level == 1) {
+            board = new BoardImpl(width, height);
+
             EnemyType lettuce = EnemyType.LETTUCE;
             MyEnemy evilLettuce = new MyEnemy(100, lettuce);
 
@@ -91,6 +92,7 @@ public class ModelImpl implements Model{
             // should call updateViews() but i'm confused
         }
         if (level == 2) {
+
             EnemyType beef = EnemyType.BEEF;
             MyEnemy evilBeef = new MyEnemy(150, beef);
 
@@ -131,6 +133,9 @@ public class ModelImpl implements Model{
     @Override
     public void endGame() {
         status = GAME_OVER;
+        if (curScore > highScore) {
+            highScore = curScore;
+        }
     }
 
     @Override
