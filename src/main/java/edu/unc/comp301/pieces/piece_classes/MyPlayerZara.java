@@ -6,19 +6,12 @@ import edu.unc.comp301.pieces.MovablePiece;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.requirements.*;
 
+import java.util.ArrayList;
+
 public class MyPlayerZara extends APiece implements Player, MovablePiece {
-    private int required_points;
     public MyPlayerZara() {
         super("Zara", "resources/Zara.png");
-        this.setRequired_points(0);
         this.setPosn(null);
-    }
-
-    public int getRequired_points() {
-        return required_points;
-    }
-    public void setRequired_points(int required_points) {
-        this.required_points = required_points;
     }
 
     public CollisionEvent collide(Piece other) {
