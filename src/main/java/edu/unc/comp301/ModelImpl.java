@@ -204,7 +204,8 @@ public class ModelImpl implements Model{
         }
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            event.getResults() = NEXT_LEVEL;
+            level++;
+            startGame();
         }
     }
 
