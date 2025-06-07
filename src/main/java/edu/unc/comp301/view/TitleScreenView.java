@@ -1,23 +1,29 @@
 package edu.unc.comp301.view;
 
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
 public class TitleScreenView implements FXComponent {
 
     @Override
     public Parent render() {
         StackPane pane = new StackPane();
+        VBox vbox = new VBox();
+        StackPane.setAlignment(vbox, Pos.CENTER);
+        vbox.setAlignment(Pos.CENTER);
+        pane.getChildren().add(vbox);
         pane.getStyleClass().add("title-background");
         Label title = new Label("PokeChef");
         title.getStyleClass().add("title-text");
-        pane.getChildren().add(title);
+        vbox.getChildren().add(title);
 
-        Button startGame = new Button();
+        Button startGame = new Button("Start Game");
         startGame.getStyleClass().add("start-game");
-        pane.getChildren().add(startGame);
+        vbox.getChildren().add(startGame);
 
         return pane;
     }
