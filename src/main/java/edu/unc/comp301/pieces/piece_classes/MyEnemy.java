@@ -4,6 +4,8 @@ package edu.unc.comp301.pieces.piece_classes;
 import edu.unc.comp301.pieces.requirements.*;
 import edu.unc.comp301.pieces.*;
 
+import javax.swing.text.Position;
+
 public class MyEnemy extends APiece implements MovablePiece, Enemy {
     int health;
     int attackPower;
@@ -21,6 +23,13 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
         this.health = health;
         this.enemyType = ingredientType;
         this.setPosn(null);
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
+    }
+    public int getHealth() {
+        return health;
     }
 
     @Override
