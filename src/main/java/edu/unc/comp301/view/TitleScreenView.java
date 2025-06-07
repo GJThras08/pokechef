@@ -40,6 +40,7 @@ public class TitleScreenView implements FXComponent {
         startGame.setOnAction(evt -> {
             GameView gameView = new GameView(pc, model, stage);
             gameView.render();
+            stage.getScene().setRoot(gameView.render());
         }) ;
 
         vbox.getChildren().add(startGame);
