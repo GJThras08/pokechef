@@ -7,11 +7,18 @@ import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.requirements.*;
 
 public class MyPlayerGio extends APiece implements Player, MovablePiece {
+    private int health = 10;
     public MyPlayerGio() {
         super("Gio", "resources/gio.png");
         this.setPosn(null);
     }
 
+    public int getHealth() {
+        return health;
+    }
+    public void setHealth(int health) {
+        this.health = health;
+    }
     public CollisionEvent collide(Piece other) {
         if (other == null) {
             return new CollisionEvent(0, CollisionEvent.Result.CONTINUE);
