@@ -1,6 +1,10 @@
 .title-text {
-    -fx-font-size: 150px;
+    -fx-font-size: 100px;
     -fx-font-weight: bold;
     -fx-color: white;
 
+}
+.title-background {
+    -fx-background-image: url("title_background.png");
+    -fx-background-size: 800 550;
 }
