@@ -45,7 +45,8 @@ public class BoardImpl implements Board {
         }
 
         //Required Pieces: Player, Enemy, Treasure, Obstacle
-        randomizePlacement(new MyPlayerGio());
+        MyPlayerGio player = new MyPlayerGio();
+        board[400][225] = player;
         for (int i = 0; i < enemies.size(); i++) {
             randomizePlacement(enemies.get(i));
         }

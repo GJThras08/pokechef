@@ -4,6 +4,7 @@ import edu.unc.comp301.Model;
 import edu.unc.comp301.board.Board;
 import edu.unc.comp301.board.BoardImpl;
 import edu.unc.comp301.board.Posn;
+import edu.unc.comp301.pieces.CollisionEvent;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.piece_classes.*;
 import edu.unc.comp301.pieces.requirements.Enemy;
@@ -14,6 +15,7 @@ import java.util.List;
 
 import static edu.unc.comp301.Model.STATUS.GAME_OVER;
 import static edu.unc.comp301.Model.STATUS.IN_PROGRESS;
+import static edu.unc.comp301.pieces.CollisionEvent.Result.ATTACKED;
 
 public class ModelImpl implements Model{
     List<Observer> views = new ArrayList<>();
@@ -186,22 +188,34 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveUp() {
-        board.moveHero(-1, 0);
+        CollisionEvent event = board.moveHero(-1, 0);
+        if (event.getResults() == ATTACKED) {
+
+        }
     }
 
     @Override
     public void moveDown() {
-        board.moveHero(1, 0);
+        CollisionEvent event = board.moveHero(1, 0);
+        if (event.getResults() == ATTACKED) {
+
+        }
     }
 
     @Override
     public void moveLeft() {
-        board.moveHero(0, -1);
+        CollisionEvent event = board.moveHero(0, -1);
+        if (event.getResults() == ATTACKED) {
+
+        }
     }
 
     @Override
     public void moveRight() {
-        board.moveHero(0, 1);
+        CollisionEvent event = board.moveHero(0, 1);
+        if (event.getResults() == ATTACKED) {
+
+        }
     }
 
     @Override
