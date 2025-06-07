@@ -20,6 +20,7 @@ public class TitleScreenView implements FXComponent {
         Label title = new Label("PokeChef");
         title.getStyleClass().add("title-text");
         vbox.getChildren().add(title);
+        vbox.setSpacing(15);
 
         Button startGame = new Button("Start Game");
         startGame.getStyleClass().add("start-game");
