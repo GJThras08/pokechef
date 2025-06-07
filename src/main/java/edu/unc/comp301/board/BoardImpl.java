@@ -118,7 +118,7 @@ public class BoardImpl implements Board {
 
         Piece target = board[newRow][newCol];
         if (target instanceof Enemy) {
-            return new CollisionEvent(0, CollisionEvent.Result.ATTACKED);
+            return new CollisionEvent(1, CollisionEvent.Result.ATTACKED);
         }
         board[playerPos.getRow()][playerPos.getCol()] = null;
         board[newRow][newCol] = (Piece) player;

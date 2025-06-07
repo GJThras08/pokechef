@@ -9,9 +9,17 @@ import edu.unc.comp301.pieces.requirements.*;
 import java.util.ArrayList;
 
 public class MyPlayerZara extends APiece implements Player, MovablePiece {
+    private int health;
     public MyPlayerZara() {
         super("Zara", "resources/Zara.png");
         this.setPosn(null);
+    }
+
+    public int getHealth() {
+        return health;
+    }
+    public void setHealth(int health) {
+        this.health = health;
     }
 
     public CollisionEvent collide(Piece other) {
