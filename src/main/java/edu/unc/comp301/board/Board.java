@@ -3,11 +3,16 @@ package edu.unc.comp301.board;
 
 import edu.unc.comp301.pieces.CollisionEvent;
 import edu.unc.comp301.pieces.Piece;
+import edu.unc.comp301.pieces.piece_classes.MyEnemy;
+import edu.unc.comp301.pieces.piece_classes.MyObstacle;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
 /** Defines the public operations on the game board. */
 public interface Board {
 
-  void init(int enemies, int treasures, int walls);
+  void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> treasures);
 
   int getWidth();
 
