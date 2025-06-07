@@ -25,7 +25,7 @@ public class ModelImpl implements Model{
     private int height;
     private int curScore;
     private int requiredScore;
-    private int level;
+    private int level = 1;
     private STATUS status;
     private MyPlayerGio player;
 
@@ -77,7 +77,6 @@ public class ModelImpl implements Model{
     public void startGame() {
         status = IN_PROGRESS;
         curScore = 0;
-        level = 1;
 
         if (level == 1) {
             board = new BoardImpl(width, height);
@@ -217,6 +216,11 @@ public class ModelImpl implements Model{
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
         }
+        curScore += event.getPoints();
+        if (curScore == requiredScore) {
+            level++;
+            startGame();
+        }
     }
 
     @Override
@@ -227,6 +231,11 @@ public class ModelImpl implements Model{
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
         }
+        curScore += event.getPoints();
+        if (curScore == requiredScore) {
+            level++;
+            startGame();
+        }
     }
 
     @Override
@@ -236,6 +245,11 @@ public class ModelImpl implements Model{
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+        }
+        curScore += event.getPoints();
+        if (curScore == requiredScore) {
+            level++;
+            startGame();
         }
     }
 
