@@ -203,6 +203,7 @@ public class ModelImpl implements Model{
         CollisionEvent event = board.moveHero(1, 0);
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
+//            event.getPiece().setHealth()
         }
     }
 

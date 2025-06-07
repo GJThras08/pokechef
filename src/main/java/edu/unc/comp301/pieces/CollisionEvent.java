@@ -19,6 +19,8 @@ public class CollisionEvent {
     return res;
   }
 
+  public Piece getPiece() { return piece;}
+
   public enum Result {
     CONTINUE,
     GAME_OVER,

@@ -21,17 +21,17 @@ public class MyPlayerGio extends APiece implements Player, MovablePiece {
     }
     public CollisionEvent collide(Piece other) {
         if (other == null) {
-            return new CollisionEvent(0, CollisionEvent.Result.CONTINUE);
+            return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
         } else if (other instanceof Enemy) {
-            return new CollisionEvent(0, CollisionEvent.Result.GAME_OVER);
+            return new CollisionEvent(0, CollisionEvent.Result.GAME_OVER, null);
         } else if (other instanceof Treasure) {
-            return new CollisionEvent(1, CollisionEvent.Result.CONTINUE);
+            return new CollisionEvent(1, CollisionEvent.Result.CONTINUE, null);
         } else if (other instanceof Buff) {
-            return new CollisionEvent(0, CollisionEvent.Result.CONTINUE);
+            return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
         } else if (other instanceof Exit) {
-            return new CollisionEvent(0, CollisionEvent.Result.NEXT_LEVEL);
+            return new CollisionEvent(0, CollisionEvent.Result.NEXT_LEVEL, null);
         }
-        return new CollisionEvent(0, CollisionEvent.Result.CONTINUE);
+        return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
     }
 
 }
