@@ -2,6 +2,7 @@
     -fx-font-size: 100px;
     -fx-font-weight: bold;
     -fx-text-fill: white;
+    -fx-font-family: 'Press Start 2P';
 
 }
 .title-background {
@@ -10,3 +11,9 @@
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
 }
+
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('../fonts/PressStart2P-Regular.ttf');
+}
+
