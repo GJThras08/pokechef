@@ -6,5 +6,7 @@
 }
 .title-background {
     -fx-background-image: url("title_background.png");
-    -fx-background-size: 800 550;
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
 }
