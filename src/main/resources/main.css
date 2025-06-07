@@ -1,7 +1,7 @@
 .title-text {
     -fx-font-size: 100px;
     -fx-font-weight: bold;
-    -fx-color: white;
+    -fx-text-fill: white;
 
 }
 .title-background {
