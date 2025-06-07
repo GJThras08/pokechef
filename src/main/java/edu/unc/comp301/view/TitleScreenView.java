@@ -14,6 +14,6 @@ public class TitleScreenView implements FXComponent {
         title.getStyleClass().add("title-text");
         pane.getChildren().add(title);
 
-        return null;
+        return pane;
     }
 }
