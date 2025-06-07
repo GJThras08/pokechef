@@ -24,11 +24,10 @@ public class View implements FXComponent, Observer {
 
     @Override
   public Parent render() {
-
-    StackPane layout = new StackPane();
     stage.setTitle("PokeChef");
-    TitleScreenView titleScreenView = new TitleScreenView();
-    return layout;
+    FXComponent screen = new TitleScreenView();
+
+    return screen.render();
   }
 
   @Override
