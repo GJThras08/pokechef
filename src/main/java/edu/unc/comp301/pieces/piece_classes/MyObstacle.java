@@ -13,4 +13,8 @@ public class MyObstacle extends APiece implements Obstacle {
     public MyObstacle() {
         super("Default Obstacle", "/rock.png");
     }
+
+    public ObstacleType getType() {
+        return obstacleType;
+    }
 }

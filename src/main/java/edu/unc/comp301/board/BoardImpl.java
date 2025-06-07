@@ -49,7 +49,12 @@ public class BoardImpl implements Board {
         }
 
         //Required Pieces: Player, Enemy, Treasure, Obstacle
-        board[400][225] = player;
+        //board[400][225] = player;
+        this.player = new MyPlayerGio();
+        Posn playerPos = new Posn(height / 2, width / 2);
+        this.player.setPosn(playerPos);
+        board[playerPos.getRow()][playerPos.getCol()] = this.player;
+
         for (int i = 0; i < enemies.size(); i++) {
             randomizePlacement(enemies.get(i));
         }
