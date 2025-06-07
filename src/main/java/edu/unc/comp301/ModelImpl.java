@@ -107,6 +107,7 @@ public class ModelImpl implements Model{
             board.init(enemies, obstacles);
 
             // should call updateViews() but i'm confused
+            updateViews();
 
         }
         if (level == 2) {
@@ -143,6 +144,8 @@ public class ModelImpl implements Model{
             obstacles.add(rock2);
 
             board.init(enemies, obstacles);
+
+            updateViews();
         }
         if (level == 3) {
             board = new BoardImpl(width, height);
@@ -182,6 +185,8 @@ public class ModelImpl implements Model{
             obstacles.add(fireRock2);
 
             board.init(enemies, obstacles);
+
+            updateViews();
         }
     }
 
@@ -218,6 +223,7 @@ public class ModelImpl implements Model{
             level++;
             startGame();
         }
+        updateViews();
     }
 
     @Override
@@ -235,6 +241,7 @@ public class ModelImpl implements Model{
             level++;
             startGame();
         }
+        updateViews();
     }
 
     @Override
@@ -252,6 +259,7 @@ public class ModelImpl implements Model{
             level++;
             startGame();
         }
+        updateViews();
     }
 
     @Override
@@ -269,10 +277,17 @@ public class ModelImpl implements Model{
             level++;
             startGame();
         }
+        updateViews();
     }
 
     @Override
     public void addView(Observer view) {
+        views.add(view);
+    }
 
+    public void updateViews() {
+        for (Observer view : views) {
+            view.update();
+        }
     }
 }
