@@ -189,9 +189,23 @@ public class ModelImpl implements Model{
 
     @Override
     public void endGame() {
+        status = GAME_OVER;
+    }
+
+    public boolean isWon() {
         if (level == 3 && curScore == requiredScore) {
-            status = GAME_OVER;
+            endGame();
+            return true;
         }
+        return false;
+    }
+
+    public boolean isLost() {
+        if (player.getHealth() <= 0) {
+            endGame();
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -201,6 +215,8 @@ public class ModelImpl implements Model{
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            isLost();
+            isWon();
         }
         curScore += event.getPoints();
         if (curScore == requiredScore) {
@@ -216,6 +232,8 @@ public class ModelImpl implements Model{
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            isLost();
+            isWon();
         }
     }
 
@@ -226,6 +244,8 @@ public class ModelImpl implements Model{
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            isLost();
+            isWon();
         }
     }
 
@@ -236,6 +256,8 @@ public class ModelImpl implements Model{
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            isLost();
+            isWon();
         }
     }
 
