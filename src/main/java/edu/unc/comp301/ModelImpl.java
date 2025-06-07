@@ -16,6 +16,7 @@ import java.util.List;
 import static edu.unc.comp301.Model.STATUS.GAME_OVER;
 import static edu.unc.comp301.Model.STATUS.IN_PROGRESS;
 import static edu.unc.comp301.pieces.CollisionEvent.Result.ATTACKED;
+import static edu.unc.comp301.pieces.CollisionEvent.Result.NEXT_LEVEL;
 
 public class ModelImpl implements Model{
     List<Observer> views = new ArrayList<>();
@@ -81,6 +82,7 @@ public class ModelImpl implements Model{
         if (level == 1) {
             board = new BoardImpl(width, height);
             player = board.getPlayer();
+            requiredScore = 2;
 
             int lvl1_health = 1;
             int lvl1_attackPower = 1;
@@ -111,6 +113,7 @@ public class ModelImpl implements Model{
         if (level == 2) {
             board = new BoardImpl(width, height);
             player = board.getPlayer();
+            requiredScore = 3;
 
             int lvl2_health = 2;
             int lvl2_attackPower = 2;
@@ -145,6 +148,7 @@ public class ModelImpl implements Model{
         if (level == 3) {
             board = new BoardImpl(width, height);
             player = board.getPlayer();
+            requiredScore = 4;
 
             int lvl3_health = 3;
             int lvl3_attackPower = 3;
@@ -197,6 +201,10 @@ public class ModelImpl implements Model{
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+        }
+        curScore += event.getPoints();
+        if (curScore == requiredScore) {
+            event.getResults() = NEXT_LEVEL;
         }
     }
 
