@@ -26,10 +26,10 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
     @Override
     public CollisionEvent collide(Piece other) {
         if (other == null) {
-            return new CollisionEvent(0, CollisionEvent.Result.CONTINUE);
+            return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
         } else if (other instanceof Player) {
-            return new CollisionEvent(0, CollisionEvent.Result.GAME_OVER);
+            return new CollisionEvent(0, CollisionEvent.Result.GAME_OVER, null);
         }
-        return new CollisionEvent(0, CollisionEvent.Result.CONTINUE);
+        return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
     }
 }
