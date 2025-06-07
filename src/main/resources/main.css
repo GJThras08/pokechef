@@ -37,3 +37,7 @@
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, black, 2, 0.3, 1, 1);
 }
+
+.game-view {
+    -fx-background-image: url("forest.png");
+}
