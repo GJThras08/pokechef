@@ -195,6 +195,8 @@ public class ModelImpl implements Model{
         CollisionEvent event = board.moveHero(-1, 0);
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
+            MyEnemy enemy = (MyEnemy) event.getPiece();
+            enemy.setHealth(enemy.getHealth() -1);
         }
     }
 
@@ -203,7 +205,8 @@ public class ModelImpl implements Model{
         CollisionEvent event = board.moveHero(1, 0);
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
-//            event.getPiece().setHealth()
+            MyEnemy enemy = (MyEnemy) event.getPiece();
+            enemy.setHealth(enemy.getHealth() -1);
         }
     }
 
@@ -212,6 +215,8 @@ public class ModelImpl implements Model{
         CollisionEvent event = board.moveHero(0, -1);
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
+            MyEnemy enemy = (MyEnemy) event.getPiece();
+            enemy.setHealth(enemy.getHealth() -1);
         }
     }
 
@@ -220,6 +225,8 @@ public class ModelImpl implements Model{
         CollisionEvent event = board.moveHero(0, 1);
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
+            MyEnemy enemy = (MyEnemy) event.getPiece();
+            enemy.setHealth(enemy.getHealth() -1);
         }
     }
 
