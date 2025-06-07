@@ -6,19 +6,19 @@ import edu.unc.comp301.pieces.*;
 
 public class MyEnemy extends APiece implements MovablePiece, Enemy {
     int health;
-    IngredientType ingredientType;
+    EnemyType enemyType;
 
     public MyEnemy() {
         super("Default Enemy", "/lettuce.png");
         this.health = 1;
-        this.ingredientType = IngredientType.LETTUCE;
+        this.enemyType = EnemyType.LETTUCE;
         this.setPosn(null);
     }
 
-    public MyEnemy(int health, IngredientType ingredientType) {
+    public MyEnemy(int health, EnemyType ingredientType) {
         super(ingredientType.toString(), ingredientType.getFilePath());
         this.health = health;
-        this.ingredientType = ingredientType;
+        this.enemyType = ingredientType;
         this.setPosn(null);
     }
 
