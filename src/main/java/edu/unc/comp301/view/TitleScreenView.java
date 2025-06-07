@@ -43,6 +43,9 @@ public class TitleScreenView implements FXComponent {
 
         vbox.getChildren().add(startGame);
 
+        Label names = new Label("By Zara and Gio");
+        names.getStyleClass().add("name-text");
+        vbox.getChildren().add(names);
         return pane;
     }
 }

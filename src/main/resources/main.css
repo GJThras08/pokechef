@@ -18,6 +18,12 @@
     -fx-background-position: center center;
 }
 
+.name-text {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-font-family: 'Press Start 2P';
+}
 .start-game {
     -fx-font-family: 'Press Start 2P';
     -fx-font-size: 12px;
