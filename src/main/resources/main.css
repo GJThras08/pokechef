@@ -17,3 +17,17 @@
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
 }
+
+.start-game {
+    -fx-font-family: 'Press Start 2P';
+    -fx-font-size: 12px;
+    -fx-text-fill: white;
+    -fx-background-color: #800020;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, black, 2, 0.3, 1, 1);
+}
