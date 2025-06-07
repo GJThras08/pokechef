@@ -4,7 +4,10 @@ import edu.unc.comp301.pieces.requirements.*;
 import edu.unc.comp301.pieces.*;
 
 public class MyObstacle extends APiece implements Obstacle {
-    public MyObstacle () {
-        super("Rock", "/resources/rock.png");
+    ObstacleType obstacleType;
+
+    public MyObstacle (ObstacleType obstacleType) {
+        super(obstacleType.toString(), obstacleType.getFilePath());
+        this.obstacleType = obstacleType;
     }
 }

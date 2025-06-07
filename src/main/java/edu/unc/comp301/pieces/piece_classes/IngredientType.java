@@ -7,7 +7,8 @@ public enum IngredientType {
     EGG       ("Egg",     "Egg.png"),
     FLOUR     ("Flour",   "Flour.png"),
     LETTUCE   ("Lettuce", "Lettuce.png"),
-    TOMATO    ("Tomato",  "Tomato.png");
+    TOMATO    ("Tomato",  "Tomato.png"),
+    SUGAR     ("Sugar",   "sugar.png");
 
     // classpath folder where your .png’s live:
     private static final String BASE_PATH = "/resources/";
