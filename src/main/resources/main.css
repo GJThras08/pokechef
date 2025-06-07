@@ -39,7 +39,7 @@
 }
 
 .game-view {
-    -fx-background-image: url("forest.png");
+    -fx-background-image: url("forest_background.png");
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
