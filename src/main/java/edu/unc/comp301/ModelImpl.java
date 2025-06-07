@@ -186,22 +186,22 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveUp() {
-
+        board.moveHero(-1, 0);
     }
 
     @Override
     public void moveDown() {
-
+        board.moveHero(1, 0);
     }
 
     @Override
     public void moveLeft() {
-
+        board.moveHero(0, -1);
     }
 
     @Override
     public void moveRight() {
-
+        board.moveHero(0, 1);
     }
 
     @Override
