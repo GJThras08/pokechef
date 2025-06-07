@@ -10,4 +10,9 @@ public class MyTreasure extends APiece implements Treasure{
         super(ingredientType.toString(), ingredientType.getFilePath());
         this.ingredientType = ingredientType;
     }
+
+    public MyTreasure() {
+        super("Default Treasure", "/lettuce.png");
+        this.ingredientType = IngredientType.LETTUCE;
+    }
 }

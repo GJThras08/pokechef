@@ -8,6 +8,13 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
     int health;
     IngredientType ingredientType;
 
+    public MyEnemy() {
+        super("Default Enemy", "/lettuce.png");
+        this.health = 1;
+        this.ingredientType = IngredientType.LETTUCE;
+        this.setPosn(null);
+    }
+
     public MyEnemy(int health, IngredientType ingredientType) {
         super(ingredientType.toString(), ingredientType.getFilePath());
         this.health = health;
