@@ -1,7 +1,10 @@
 package edu.unc.comp301;
 
+import edu.unc.comp301.view.AppLauncher;
+import javafx.application.Application;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello, World!");
+        Application.launch(AppLauncher.class);
     }
 }
