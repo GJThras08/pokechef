@@ -110,6 +110,8 @@ public class ModelImpl implements Model{
         }
         if (level == 2) {
             board = new BoardImpl(width, height);
+            player = board.getPlayer();
+
             int lvl2_health = 2;
             int lvl2_attackPower = 2;
 
@@ -142,6 +144,7 @@ public class ModelImpl implements Model{
         }
         if (level == 3) {
             board = new BoardImpl(width, height);
+            player = board.getPlayer();
 
             int lvl3_health = 3;
             int lvl3_attackPower = 3;
