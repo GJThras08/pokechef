@@ -21,7 +21,7 @@ public class ModelImpl implements Model{
     private int width;
     private int height;
     private int curScore;
-    private int highScore;
+    private int requiredScore;
     private int level;
     private STATUS status;
 
@@ -30,7 +30,7 @@ public class ModelImpl implements Model{
         this.width = width;
         this.height = height;
         this.curScore = 0;
-        this.highScore = 0;
+        this.requiredScore = 0;
         this.level = 0;
         this.status = GAME_OVER;
     }
@@ -51,8 +51,8 @@ public class ModelImpl implements Model{
     }
 
     @Override
-    public int getHighScore() {
-        return highScore;
+    public int getRequiredScore() {
+        return requiredScore;
     }
 
     @Override
@@ -79,17 +79,27 @@ public class ModelImpl implements Model{
         if (level == 1) {
             board = new BoardImpl(width, height);
 
-            EnemyType lettuce = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(100, lettuce);
+            EnemyType lettuce_type = EnemyType.LETTUCE;
+            MyEnemy evilLettuce = new MyEnemy(100, lettuce_type);
 
-            EnemyType tomato = EnemyType.TOMATO;
-            MyEnemy evilTomato = new MyEnemy(100, tomato);
+            EnemyType tomato_type = EnemyType.TOMATO;
+            MyEnemy evilTomato = new MyEnemy(100, tomato_type);
+
+            ArrayList<MyEnemy> enemies = new ArrayList<>();
+            enemies.add(evilLettuce);
+            enemies.add(evilTomato);
 
             ObstacleType tree = ObstacleType.TREE;
             MyObstacle tree1 = new MyObstacle(tree);
             MyObstacle tree2 = new MyObstacle(tree);
 
+            ArrayList<MyObstacle> obstacles = new ArrayList<>();
+            obstacles.add(tree1);
+            obstacles.add(tree2);
+
+            board.init(enemies, obstacles);
             // should call updateViews() but i'm confused
+
         }
         if (level == 2) {
 

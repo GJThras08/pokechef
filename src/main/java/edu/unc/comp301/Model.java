@@ -11,7 +11,7 @@ public interface Model extends Subject {
 
   int getCurScore();
 
-  int getHighScore();
+  int getRequiredScore();
 
   int getLevel();
 
