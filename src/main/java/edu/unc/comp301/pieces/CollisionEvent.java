@@ -22,6 +22,6 @@ public class CollisionEvent {
     GAME_OVER,
     NEXT_LEVEL,
     NONE,
-    SHOT,
+    ATTACKED,
   }
 }
