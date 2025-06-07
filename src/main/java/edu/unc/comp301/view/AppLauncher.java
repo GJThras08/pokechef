@@ -13,7 +13,7 @@ public class AppLauncher extends Application {
   public void start(Stage stage) {
 
     //MVC Architecture
-    Model model = new ModelImpl();
+    Model model = new ModelImpl(800, 550);
     Controller controller = new ControllerImpl(model);
     View view = new View(controller,model,stage);
     model.addView(view);

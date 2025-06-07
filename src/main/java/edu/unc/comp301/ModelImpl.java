@@ -5,11 +5,13 @@ import edu.unc.comp301.board.Board;
 import edu.unc.comp301.board.BoardImpl;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.pieces.Piece;
+import edu.unc.comp301.pieces.piece_classes.MyTreasure;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static edu.unc.comp301.Model.STATUS.GAME_OVER;
+import static edu.unc.comp301.Model.STATUS.IN_PROGRESS;
 
 public class ModelImpl implements Model{
     List<Observer> views = new ArrayList<>();
@@ -69,7 +71,11 @@ public class ModelImpl implements Model{
 
     @Override
     public void startGame() {
+        status = IN_PROGRESS;
+        curScore = 0;
+        level = 1;
 
+        MyTreasure treasure = new MyTreasure();
     }
 
     @Override

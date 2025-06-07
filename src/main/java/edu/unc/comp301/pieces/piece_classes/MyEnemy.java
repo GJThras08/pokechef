@@ -5,8 +5,13 @@ import edu.unc.comp301.pieces.requirements.*;
 import edu.unc.comp301.pieces.*;
 
 public class MyEnemy extends APiece implements MovablePiece, Enemy {
-    public MyEnemy() {
-        super("EvilLettuce", "/resources/lettuce.png");
+    int health;
+    IngredientType ingredientType;
+
+    public MyEnemy(int health, IngredientType ingredientType) {
+        super(ingredientType.toString(), ingredientType.getFilePath());
+        this.health = health;
+        this.ingredientType = ingredientType;
         this.setPosn(null);
     }
 
