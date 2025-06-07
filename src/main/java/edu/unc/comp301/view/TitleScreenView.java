@@ -38,7 +38,7 @@ public class TitleScreenView implements FXComponent {
         Button startGame = new Button("Start Game");
         startGame.getStyleClass().add("start-game");
         startGame.setOnAction(evt -> {
-            GameView gameView = new GameView(pc, model, stage);
+            GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
             gameView.render();
             stage.getScene().setRoot(gameView.render());
         }) ;
