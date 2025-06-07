@@ -80,10 +80,10 @@ public class ModelImpl implements Model{
             board = new BoardImpl(width, height);
 
             EnemyType lettuce_type = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(100, lettuce_type);
+            MyEnemy evilLettuce = new MyEnemy(1, lettuce_type);
 
             EnemyType tomato_type = EnemyType.TOMATO;
-            MyEnemy evilTomato = new MyEnemy(100, tomato_type);
+            MyEnemy evilTomato = new MyEnemy(1, tomato_type);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilLettuce);
@@ -98,44 +98,73 @@ public class ModelImpl implements Model{
             obstacles.add(tree2);
 
             board.init(enemies, obstacles);
+
             // should call updateViews() but i'm confused
 
         }
         if (level == 2) {
+            board = new BoardImpl(width, height);
 
             EnemyType beef = EnemyType.BEEF;
-            MyEnemy evilBeef = new MyEnemy(150, beef);
+            MyEnemy evilBeef = new MyEnemy(2, beef);
 
             EnemyType buns = EnemyType.BUNS;
-            MyEnemy evilBuns = new MyEnemy(150, buns);
+            MyEnemy evilBuns = new MyEnemy(2, buns);
 
             EnemyType lettuce = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(150, lettuce);
+            MyEnemy evilLettuce = new MyEnemy(2, lettuce);
+
+            ArrayList<MyEnemy> enemies = new ArrayList<>();
+            enemies.add(evilLettuce);
+            enemies.add(evilBeef);
+            enemies.add(evilBuns);
 
             ObstacleType snowyTree = ObstacleType.SNOWY_TREE;
             ObstacleType rock = ObstacleType.ROCK;
             MyObstacle tree1 = new MyObstacle(snowyTree);
             MyObstacle rock1 = new MyObstacle(rock);
             MyObstacle rock2 = new MyObstacle(rock);
+
+            ArrayList<MyObstacle> obstacles = new ArrayList<>();
+            obstacles.add(tree1);
+            obstacles.add(rock1);
+            obstacles.add(rock2);
+
+            board.init(enemies, obstacles);
         }
         if (level == 3) {
+            board = new BoardImpl(width, height);
+
             EnemyType cinnamon = EnemyType.CINNAMON;
-            MyEnemy evilCinnamon = new MyEnemy(200, cinnamon);
+            MyEnemy evilCinnamon = new MyEnemy(3, cinnamon);
 
             EnemyType flour = EnemyType.FLOUR;
-            MyEnemy evilFlour = new MyEnemy(200, flour);
+            MyEnemy evilFlour = new MyEnemy(3, flour);
 
             EnemyType egg = EnemyType.EGG;
-            MyEnemy evilEgg = new MyEnemy(200, egg);
+            MyEnemy evilEgg = new MyEnemy(3, egg);
 
             EnemyType sugar = EnemyType.SUGAR;
-            MyEnemy evilSugar = new MyEnemy(200, sugar);
+            MyEnemy evilSugar = new MyEnemy(3, sugar);
+
+            ArrayList<MyEnemy> enemies = new ArrayList<>();
+            enemies.add(evilCinnamon);
+            enemies.add(evilFlour);
+            enemies.add(evilEgg);
+            enemies.add(evilSugar);
 
             ObstacleType firePit = ObstacleType.FIRE_PIT;
             ObstacleType fireRock = ObstacleType.FIRE_ROCK;
             MyObstacle firePit1 = new MyObstacle(firePit);
             MyObstacle fireRock1 = new MyObstacle(fireRock);
             MyObstacle fireRock2 = new MyObstacle(fireRock);
+
+            ArrayList<MyObstacle> obstacles = new ArrayList<>();
+            obstacles.add(firePit1);
+            obstacles.add(fireRock1);
+            obstacles.add(fireRock2);
+
+            board.init(enemies, obstacles);
         }
     }
 
@@ -143,9 +172,9 @@ public class ModelImpl implements Model{
     @Override
     public void endGame() {
         status = GAME_OVER;
-        if (curScore > highScore) {
-            highScore = curScore;
-        }
+        //if (curScore > highScore) {
+          //  highScore = curScore;
+        //}
     }
 
     @Override

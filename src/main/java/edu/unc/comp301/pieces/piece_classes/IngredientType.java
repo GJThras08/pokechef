@@ -1,14 +1,14 @@
 package edu.unc.comp301.pieces.piece_classes;
 
 public enum IngredientType {
-    BEEF      ("Beef",    "Beef.png"),
-    BUNS      ("Buns",    "Buns.png"),
-    CINNAMON  ("Cinnamon","cinnamon.png"),
-    EGG       ("Egg",     "Egg.png"),
-    FLOUR     ("Flour",   "Flour.png"),
+    BEEF      ("Beef", "enemies/beef_enemy.png"),
+    BUNS      ("Buns", "enemies/buns_enemy.png"),
+    CINNAMON  ("Cinnamon", "enemies/cinnamon_enemy.png"),
+    EGG       ("Egg", "enemies/egg_enemy.png"),
+    FLOUR     ("Flour", "enemies/flour_enemy.png"),
     LETTUCE   ("Lettuce", "Lettuce.png"),
     TOMATO    ("Tomato",  "Tomato.png"),
-    SUGAR     ("sugar", "sugar.png");
+    SUGAR     ("sugar", "enemies/sugar_enemy.png");
 
     // classpath folder where your .png’s live:
     private static final String BASE_PATH = "/resources/";
@@ -28,7 +28,7 @@ public enum IngredientType {
 
     /**
      * @return the class‐path resource path to this ingredient’s image
-     *         (e.g. "/resources/Beef.png")
+     *         (e.g. "/resources/beef_enemy.png")
      */
     public String getFilePath() {
         return BASE_PATH + fileName;
