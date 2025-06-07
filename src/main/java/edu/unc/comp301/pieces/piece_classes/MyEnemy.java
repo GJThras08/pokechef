@@ -6,6 +6,7 @@ import edu.unc.comp301.pieces.*;
 
 public class MyEnemy extends APiece implements MovablePiece, Enemy {
     int health;
+    int attackPower;
     EnemyType enemyType;
 
     public MyEnemy() {
@@ -15,7 +16,7 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
         this.setPosn(null);
     }
 
-    public MyEnemy(int health, EnemyType ingredientType) {
+    public MyEnemy(int health, int attackPower, EnemyType ingredientType) {
         super(ingredientType.toString(), ingredientType.getFilePath());
         this.health = health;
         this.enemyType = ingredientType;

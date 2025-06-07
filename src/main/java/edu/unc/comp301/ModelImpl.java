@@ -79,11 +79,14 @@ public class ModelImpl implements Model{
         if (level == 1) {
             board = new BoardImpl(width, height);
 
+            int lvl1_health = 1;
+            int lvl1_attackPower = 1;
+
             EnemyType lettuce_type = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(1, lettuce_type);
+            MyEnemy evilLettuce = new MyEnemy(lvl1_health, lvl1_attackPower, lettuce_type);
 
             EnemyType tomato_type = EnemyType.TOMATO;
-            MyEnemy evilTomato = new MyEnemy(1, tomato_type);
+            MyEnemy evilTomato = new MyEnemy(lvl1_health, lvl1_attackPower, tomato_type);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilLettuce);
@@ -104,15 +107,17 @@ public class ModelImpl implements Model{
         }
         if (level == 2) {
             board = new BoardImpl(width, height);
+            int lvl2_health = 2;
+            int lvl2_attackPower = 2;
 
             EnemyType beef = EnemyType.BEEF;
-            MyEnemy evilBeef = new MyEnemy(2, beef);
+            MyEnemy evilBeef = new MyEnemy(lvl2_health, lvl2_attackPower, beef);
 
             EnemyType buns = EnemyType.BUNS;
-            MyEnemy evilBuns = new MyEnemy(2, buns);
+            MyEnemy evilBuns = new MyEnemy(lvl2_health, lvl2_attackPower, buns);
 
             EnemyType lettuce = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(2, lettuce);
+            MyEnemy evilLettuce = new MyEnemy(lvl2_health, lvl2_attackPower, lettuce);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilLettuce);
@@ -135,17 +140,20 @@ public class ModelImpl implements Model{
         if (level == 3) {
             board = new BoardImpl(width, height);
 
+            int lvl3_health = 3;
+            int lvl3_attackPower = 3;
+
             EnemyType cinnamon = EnemyType.CINNAMON;
-            MyEnemy evilCinnamon = new MyEnemy(3, cinnamon);
+            MyEnemy evilCinnamon = new MyEnemy(lvl3_health, lvl3_attackPower, cinnamon);
 
             EnemyType flour = EnemyType.FLOUR;
-            MyEnemy evilFlour = new MyEnemy(3, flour);
+            MyEnemy evilFlour = new MyEnemy(lvl3_health, lvl3_attackPower, flour);
 
             EnemyType egg = EnemyType.EGG;
-            MyEnemy evilEgg = new MyEnemy(3, egg);
+            MyEnemy evilEgg = new MyEnemy(lvl3_health, lvl3_attackPower, egg);
 
             EnemyType sugar = EnemyType.SUGAR;
-            MyEnemy evilSugar = new MyEnemy(3, sugar);
+            MyEnemy evilSugar = new MyEnemy(lvl3_health, lvl3_attackPower, sugar);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilCinnamon);
