@@ -74,6 +74,11 @@ public class ModelImpl implements Model{
     }
 
     @Override
+    public BoardImpl getBoard() {
+        return (BoardImpl) board;
+    }
+
+    @Override
     public void startGame() {
         status = IN_PROGRESS;
         curScore = 0;
