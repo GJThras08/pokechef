@@ -1,6 +1,7 @@
 package edu.unc.comp301;
 
 
+import edu.unc.comp301.board.BoardImpl;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.pieces.Piece;
 
@@ -31,6 +32,8 @@ public interface Model extends Subject {
   void moveLeft();
 
   void moveRight();
+
+  BoardImpl getBoard();
 
   enum STATUS {
     END_GAME,

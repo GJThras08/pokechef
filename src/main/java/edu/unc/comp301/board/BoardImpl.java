@@ -3,6 +3,9 @@ package edu.unc.comp301.board;
 import edu.unc.comp301.pieces.piece_classes.*;
 import edu.unc.comp301.pieces.requirements.*;
 import edu.unc.comp301.pieces.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 
 import java.util.ArrayList;
 import java.util.List;
