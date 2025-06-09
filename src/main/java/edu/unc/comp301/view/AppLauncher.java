@@ -22,6 +22,12 @@ public class AppLauncher extends Application {
     int height = 550;
     Scene scene = new Scene(view.render(), width, height);
     scene.getStylesheets().add("main.css");
+
+    stage.setMaxWidth(width);
+    stage.setMinWidth(width);
+    stage.setMaxHeight(height);
+    stage.setMinHeight(height);
+
     stage.setScene(scene);
 
     stage.show();
