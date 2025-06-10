@@ -72,6 +72,55 @@ public class GameViewLevel1 implements FXComponent, Observer{
             scoreBoard.getChildren().add(heart);
         }
 
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        scoreBoard.getChildren().add(spacer);
+
+        Label scoreLabel = new Label("Score: ");
+        scoreLabel.getStyleClass().add("score-text");
+        Label scoreValue = new Label(Integer.toString(model.getTotalScore()));
+        scoreValue.getStyleClass().add("score-text");
+
+        scoreBoard.getChildren().addAll(scoreLabel, scoreValue);
+
+
+
+        // INGREDIENT TASK LIST - TO IMPLEMENT LATER
+//        VBox ingredientList = new VBox();
+//        Label ingredient = new Label("Ingredients:");
+//        ingredientList.getChildren().add(ingredient);
+//        ingredient.getStyleClass().add("score-text");
+//        ingredientList.setAlignment(Pos.TOP_RIGHT);
+//        scoreBoard.getChildren().add(ingredientList);
+//
+//        if (model.getLevel() == 1) {
+//            Label lettuce = new Label("Lettuce");
+//            lettuce.getStyleClass().add("score-text");
+//            Label tomato = new Label("Tomato");
+//            tomato.getStyleClass().add("score-text");
+//            ingredientList.getChildren().addAll(lettuce, tomato);
+//        } else if (model.getLevel() == 2) {
+//            Label buns = new Label("Buns");
+//            buns.getStyleClass().add("score-text");
+//            Label beef = new Label("Beef");
+//            beef.getStyleClass().add("score-text");
+//            Label lettuce = new Label("Lettuce");
+//            lettuce.getStyleClass().add("score-text");
+//            ingredientList.getChildren().addAll(buns, beef, lettuce);
+//        } else if (model.getLevel() == 3) {
+//            Label cinnamon = new Label("Cinnamon");
+//            cinnamon.getStyleClass().add("score-text");
+//            Label egg = new Label("Egg");
+//            egg.getStyleClass().add("score-text");
+//            Label sugar = new Label("Sugar");
+//            sugar.getStyleClass().add("score-text");
+//            Label flour = new Label("flour");
+//            flour.getStyleClass().add("score-text");
+//            ingredientList.getChildren().addAll(cinnamon, egg, sugar, flour);
+//        }
+
+
         for (int i = 0; i < board.getHeight(); i++) {
             for (int j = 0; j < board.getWidth(); j++) {
                 ImageView iv = new ImageView();

@@ -30,6 +30,7 @@ public class ModelImpl implements Model{
     private STATUS status;
     private MyPlayerGio player;
     int playerHealth = 10;
+    private int totalScore;
 
     public ModelImpl(int width, int height) {
         this.width = width;
@@ -40,6 +41,7 @@ public class ModelImpl implements Model{
         this.level = 1;
         this.status = GAME_OVER;
         this.board = new BoardImpl(width, height);
+        this.totalScore = 0;
     }
 
     @Override
@@ -61,6 +63,8 @@ public class ModelImpl implements Model{
     public int getRequiredScore() {
         return requiredScore;
     }
+
+    public int getTotalScore() {return totalScore;}
 
     public int getHighScore() {
         return highScore;
@@ -224,7 +228,6 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveUp() {
-        System.out.println("→ model.moveUp()");
         CollisionEvent event = board.moveHero(-1, 0);
         player = board.getPlayer();
         System.out.println("    collision: " + event.getResults());
@@ -233,6 +236,7 @@ public class ModelImpl implements Model{
             playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            totalScore++;
             isLost();
             isWon();
         }
@@ -255,6 +259,7 @@ public class ModelImpl implements Model{
             playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            totalScore++;
             isLost();
             isWon();
         }
@@ -276,6 +281,7 @@ public class ModelImpl implements Model{
             playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            totalScore++;
             isLost();
             isWon();
         }
@@ -297,6 +303,7 @@ public class ModelImpl implements Model{
             playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            totalScore++;
             isLost();
             isWon();
         }
