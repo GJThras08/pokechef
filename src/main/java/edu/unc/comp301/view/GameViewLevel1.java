@@ -1,6 +1,7 @@
 package edu.unc.comp301.view;
 
 import edu.unc.comp301.Model;
+import edu.unc.comp301.board.Board;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.controller.Controller;
 import edu.unc.comp301.pieces.Piece;
@@ -34,6 +35,13 @@ public class GameViewLevel1 implements FXComponent{
         pane.setFocusTraversable(true);
         pane.requestFocus();
 
+        Board board = model.getBoard();
+
+        for (int i = 0; i < board.getHeight(); i++) {
+            for (int j = 0; j < board.getWidth(); j++) {
+
+            }
+        }
 
         pane.setOnKeyPressed((KeyEvent evt) -> {
             KeyCode code = evt.getCode();

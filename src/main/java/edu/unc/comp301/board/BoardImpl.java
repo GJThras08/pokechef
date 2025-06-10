@@ -39,6 +39,12 @@ public class BoardImpl implements Board {
     public Piece get(Posn posn) {
         return board[posn.getRow()][posn.getCol()];
     }
+    public MyPlayerGio getPlayer() {
+        return this.player;
+    }
+    public Piece[][] getBoard() {
+        return this.board;
+    }
 
     //Init
     public void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> obstacles) {
@@ -78,10 +84,6 @@ public class BoardImpl implements Board {
                 tester = false;
             }
         }
-    }
-
-    public MyPlayerGio getPlayer() {
-        return this.player;
     }
 
     @Override
