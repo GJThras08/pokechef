@@ -36,6 +36,7 @@ public class ModelImpl implements Model{
         this.requiredScore = 0;
         this.level = 1;
         this.status = GAME_OVER;
+        this.board = new BoardImpl(width, height);
     }
 
     @Override
@@ -84,7 +85,6 @@ public class ModelImpl implements Model{
         curScore = 0;
 
         if (level == 1) {
-            board = new BoardImpl(width, height);
             player = board.getPlayer();
             requiredScore = 2;
 
