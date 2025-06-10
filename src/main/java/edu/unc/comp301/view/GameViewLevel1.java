@@ -42,8 +42,8 @@ public class GameViewLevel1 implements FXComponent{
                 Piece piece = board.get(new Posn(i, j));
                 if (piece != null) {
                     ImageView iv = new ImageView(new Image(piece.getResourcePath()));
-                    iv.setFitHeight(30);
-                    iv.setFitWidth(30);
+                    iv.setFitHeight(85);
+                    iv.setFitWidth(85);
                     pane.add(iv, j, i);
                 }
             }
