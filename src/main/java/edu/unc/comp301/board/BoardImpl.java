@@ -108,8 +108,8 @@ public class BoardImpl implements Board {
     public CollisionEvent moveHero(int drow, int dcol) {
         Posn playerPos = null;
         Player player = null;
-        for (int row = 0; row <= height; row++) {
-            for (int col = 0; col <= width; col++) {
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
                 Piece piece = board[row][col];
                 if (piece instanceof Player) {
                     playerPos = new Posn(row, col);
