@@ -52,19 +52,23 @@ public class GameViewLevel1 implements FXComponent, Observer{
 
         HBox scoreBoard = new HBox();
         scoreBoard.getStyleClass().add("scoreboard");
-        ImageView heart = new ImageView(new Image("pixel-heart.png"));
-        heart.setFitWidth(50);
-        heart.setFitHeight(50);
-        scoreBoard.getChildren().add(heart);
-        Label health = new Label("Health");
-        health.getStyleClass().add("scoreboard-text");
-        scoreBoard.getChildren().add(health);
+
 
         root.getChildren().add(scoreBoard);
         StackPane.setAlignment(scoreBoard, Pos.TOP_CENTER);
 
 
         Board board = model.getBoard();
+        Player player = model.getBoard().getPlayer();
+        int numHearts = player.getHealth();
+        System.out.println("numHearts: " + numHearts);
+
+        for (int i = 0; i < numHearts; i++) {
+            ImageView heart = new ImageView(new Image("pixel-heart.png"));
+            heart.setFitWidth(50);
+            heart.setFitHeight(50);
+            scoreBoard.getChildren().add(heart);
+        }
 
         for (int i = 0; i < board.getHeight(); i++) {
             for (int j = 0; j < board.getWidth(); j++) {
