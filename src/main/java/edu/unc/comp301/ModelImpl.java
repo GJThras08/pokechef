@@ -29,6 +29,7 @@ public class ModelImpl implements Model{
     private int level;
     private STATUS status;
     private MyPlayerGio player;
+    int playerHealth = 10;
 
     public ModelImpl(int width, int height) {
         this.width = width;
@@ -115,6 +116,7 @@ public class ModelImpl implements Model{
             obstacles.add(tree2);
 
             board.init(enemies, obstacles);
+            board.getPlayer().setHealth(playerHealth);
 
             // should call updateViews() but i'm confused
             updateViews();
@@ -154,6 +156,7 @@ public class ModelImpl implements Model{
             obstacles.add(rock2);
 
             board.init(enemies, obstacles);
+            board.getPlayer().setHealth(playerHealth);
 
             updateViews();
         }
@@ -195,6 +198,7 @@ public class ModelImpl implements Model{
             obstacles.add(fireRock2);
 
             board.init(enemies, obstacles);
+            board.getPlayer().setHealth(playerHealth);
 
             updateViews();
         }
@@ -226,6 +230,7 @@ public class ModelImpl implements Model{
         System.out.println("    collision: " + event.getResults());
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
+            playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             isLost();
@@ -247,6 +252,7 @@ public class ModelImpl implements Model{
         System.out.println("    collision: " + event.getResults());
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
+            playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             isLost();
@@ -267,6 +273,7 @@ public class ModelImpl implements Model{
         player = board.getPlayer();
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
+            playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             isLost();
@@ -287,6 +294,7 @@ public class ModelImpl implements Model{
         player = board.getPlayer();
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
+            playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             isLost();
