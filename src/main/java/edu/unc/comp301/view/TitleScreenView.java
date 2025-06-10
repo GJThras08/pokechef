@@ -51,7 +51,7 @@ public class TitleScreenView implements FXComponent {
           instructions.setText(
               "As the village’s most promising young chef, you’ve been entrusted with a vital mission: prepare a legendary feast for the annual Harvest Festival—a tradition that unites the entire community.\n\n"
                   + "But this isn’t just any meal. You must craft a three-course masterpiece: a mouthwatering appetizer, a hearty entrée, and a show-stopping dessert. Each dish must blend flavor, creativity, and a hint of magic to wow the villagers.\n\n"
-                  + "To gather rare ingredients, venture beyond the kitchen and into the wild. Use the arrow keys to explore forests, fields, and secret groves—and run into enemies to battle them. Defeat these wild creatures to collect key ingredients, but beware—they’ll fight back. \n");
+                  + "To gather rare ingredients, venture beyond the kitchen and into the wild. Use the arrow keys to explore forests, fields, and dungeons—and run into enemies to battle them. Defeat these wild creatures to collect key ingredients, but beware—they’ll fight back. \n");
           instructions.setWrapText(true);
           instructions.setLineSpacing(8);
 
