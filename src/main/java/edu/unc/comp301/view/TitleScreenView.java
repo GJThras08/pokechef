@@ -1,7 +1,9 @@
 package edu.unc.comp301.view;
 
 import edu.unc.comp301.Model;
+import edu.unc.comp301.Observer;
 import edu.unc.comp301.controller.Controller;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -10,11 +12,11 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-public class TitleScreenView implements FXComponent {
+public class TitleScreenView implements FXComponent, Observer {
     private final Controller pc;
     private final Model model;
     private final Stage stage;
-    private final View view;
+    private View view;
 
     public TitleScreenView(Controller pc, Model model, Stage stage, View view) {
         this.pc = pc;
@@ -22,7 +24,12 @@ public class TitleScreenView implements FXComponent {
         this.stage = stage;
         this.view = view;
     }
-
+    public View getView() {
+        return view;
+    }
+    public void setView(View view) {
+        this.view = view;
+    }
     @Override
     public Parent render() {
         StackPane pane = new StackPane();
@@ -80,5 +87,14 @@ public class TitleScreenView implements FXComponent {
         names.getStyleClass().add("name-text");
         vbox.getChildren().add(names);
         return pane;
+    }
+
+    @Override
+    public void update() {
+        Platform.runLater(() -> {
+            Parent newRoot = render();
+            stage.getScene().setRoot(newRoot);
+            newRoot.requestFocus();
+        });
     }
 }

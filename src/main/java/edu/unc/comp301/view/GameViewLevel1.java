@@ -12,6 +12,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.TitledPane;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.*;
@@ -27,7 +28,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
     private final Model model;
     private final Stage stage;
     private final Image heartImg = new Image("pixel-heart.png");
-
+    private View view;
     public GameViewLevel1(Controller pc, Model model, Stage stage) {
         this.pc = pc;
         this.model = model;
@@ -48,7 +49,6 @@ public class GameViewLevel1 implements FXComponent, Observer{
         if (model.getLevel() == 3) {
             pane.getStyleClass().add("game-view3");
         }
-        pane.getStyleClass().add("game-view");
         root.getChildren().add(pane);
 
         HBox scoreBoard = new HBox();
@@ -112,7 +112,13 @@ public class GameViewLevel1 implements FXComponent, Observer{
         pane.setFocusTraversable(true);
         Platform.runLater(pane::requestFocus);
 
-
+        if (model.getLevel() == 4) {
+            View view = new View(pc, model, stage);
+            TitleScreenView titleScreen = new TitleScreenView(pc, model, stage, view);
+            model.addView(titleScreen);
+            view.setScreen(titleScreen);
+            Platform.runLater(() -> stage.getScene().setRoot(titleScreen.render()));
+        }
         return root;
     }
 
