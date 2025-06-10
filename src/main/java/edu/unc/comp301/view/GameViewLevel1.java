@@ -8,14 +8,18 @@ import edu.unc.comp301.controller.Controller;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.requirements.Player;
 import javafx.application.Platform;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.GridPane;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import java.util.Stack;
 
 public class GameViewLevel1 implements FXComponent, Observer{
 
@@ -31,8 +35,24 @@ public class GameViewLevel1 implements FXComponent, Observer{
 
     @Override
     public Parent render() {
+        StackPane root = new StackPane();
+
         GridPane pane = new GridPane();
         pane.getStyleClass().add("game-view");
+        root.getChildren().add(pane);
+
+        HBox scoreBoard = new HBox();
+        scoreBoard.getStyleClass().add("scoreboard");
+        ImageView heart = new ImageView(new Image("pixel-heart.png"));
+        heart.setFitWidth(50);
+        heart.setFitHeight(50);
+        scoreBoard.getChildren().add(heart);
+        Label health = new Label("Health");
+        health.getStyleClass().add("scoreboard-text");
+        scoreBoard.getChildren().add(health);
+
+        root.getChildren().add(scoreBoard);
+        StackPane.setAlignment(scoreBoard, Pos.TOP_CENTER);
 
 
         Board board = model.getBoard();
@@ -77,8 +97,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
         pane.setFocusTraversable(true);
         Platform.runLater(pane::requestFocus);
 
-
-        return pane;
+        return root;
     }
 
     @Override
