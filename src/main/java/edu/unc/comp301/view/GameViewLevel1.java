@@ -32,7 +32,14 @@ public class GameViewLevel1 implements FXComponent, Observer{
     @Override
     public Parent render() {
         GridPane pane = new GridPane();
-        pane.getStyleClass().add("game-view");
+        if (model.getLevel() == 1) {
+            pane.getStyleClass().add("game-view1");
+        } else if (model.getLevel() == 2) {
+            pane.getStyleClass().add("game-view2");
+        }
+        else {
+            pane.getStyleClass().add("game-view3");
+        }
 
 
         Board board = model.getBoard();

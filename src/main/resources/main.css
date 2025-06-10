@@ -46,8 +46,20 @@
     -fx-padding: 5 0 5 0;
 }
 
-.game-view {
+.game-view1 {
     -fx-background-image: url("newgrassbackground.png");
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+}
+.game-view2 {
+    -fx-background-image: url("snowbackground.png");
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+}
+.game-view3 {
+    -fx-background-image: url("firebackground.png");
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
