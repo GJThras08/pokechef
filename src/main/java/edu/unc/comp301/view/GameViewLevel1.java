@@ -6,6 +6,7 @@ import edu.unc.comp301.board.Board;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.controller.Controller;
 import edu.unc.comp301.pieces.Piece;
+import edu.unc.comp301.pieces.requirements.Player;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -40,8 +41,11 @@ public class GameViewLevel1 implements FXComponent, Observer{
             for (int j = 0; j < board.getWidth(); j++) {
                 Piece piece = board.get(new Posn(i, j));
                 if (piece != null) {
+                    if (piece instanceof Player) {
+                        System.out.printf("  [render] hero at (%d,%d)%n", i, j);
+                    }
                     ImageView iv = new ImageView(new Image(piece.getResourcePath()));
-                    iv.setFitHeight(85);
+                    iv.setFitHeight(85  );
                     iv.setFitWidth(85);
                     pane.add(iv, j, i);
                 }

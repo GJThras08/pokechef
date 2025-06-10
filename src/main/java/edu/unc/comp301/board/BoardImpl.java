@@ -106,6 +106,7 @@ public class BoardImpl implements Board {
 
     @Override
     public CollisionEvent moveHero(int drow, int dcol) {
+        System.out.println(drow + " " + dcol);
         Posn playerPos = null;
         Player player = null;
         for (int row = 0; row < height; row++) {
@@ -132,11 +133,18 @@ public class BoardImpl implements Board {
 
         Piece target = board[newRow][newCol];
         if (target instanceof Enemy) {
+            board[playerPos.getRow()][playerPos.getCol()] = null;
+            board[newRow][newCol] = (Piece) player;
+            ((Piece) player).setPosn(new Posn(newRow, newCol));
+
             return new CollisionEvent(1, CollisionEvent.Result.ATTACKED, target);
         }
         board[playerPos.getRow()][playerPos.getCol()] = null;
         board[newRow][newCol] = (Piece) player;
         ((Piece) player).setPosn(new Posn(newRow, newCol));
+        System.out.printf("    moving hero from (%d,%d) to (%d,%d)%n",
+                playerPos.getRow(), playerPos.getCol(),
+                newRow, newCol);
         return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
     }
 

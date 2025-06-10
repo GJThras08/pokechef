@@ -13,7 +13,9 @@ public class AppLauncher extends Application {
   public void start(Stage stage) {
 
     //MVC Architecture
-    Model model = new ModelImpl(800, 550);
+    int tilesWide = 800  / 85;   // e.g. 680/85 = 8
+    int tilesHigh = 550 / 85;   // e.g. 680/85 = 8
+    Model model = new ModelImpl(tilesWide, tilesHigh);
     Controller controller = new ControllerImpl(model);
     View view = new View(controller,model,stage);
     model.addView(view);

@@ -215,7 +215,9 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveUp() {
+        System.out.println("→ model.moveUp()");
         CollisionEvent event = board.moveHero(-1, 0);
+        System.out.println("    collision: " + event.getResults());
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
