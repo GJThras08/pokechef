@@ -1,6 +1,7 @@
 package edu.unc.comp301.view;
 
 import edu.unc.comp301.Model;
+import edu.unc.comp301.Observer;
 import edu.unc.comp301.board.Board;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.controller.Controller;
@@ -15,7 +16,7 @@ import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-public class GameViewLevel1 implements FXComponent{
+public class GameViewLevel1 implements FXComponent, Observer{
 
     private final Controller pc;
     private final Model model;
@@ -48,6 +49,7 @@ public class GameViewLevel1 implements FXComponent{
         }
 
         pane.setOnKeyPressed((KeyEvent evt) -> {
+            System.out.println(evt.getCode());
             KeyCode code = evt.getCode();
             switch (code) {
                 case UP -> pc.moveUp();
@@ -60,10 +62,20 @@ public class GameViewLevel1 implements FXComponent{
         });
 
         pane.setFocusTraversable(true);
+        Platform.runLater(pane::requestFocus);
 
 
         return pane;
     }
 
+    @Override
+    public void update() {
+        System.out.println("View.update() fired");
+        Platform.runLater(() -> {
+            Parent newRoot = render();
+            stage.getScene().setRoot(newRoot);
+            newRoot.requestFocus();
+        });
+    }
 
 }
