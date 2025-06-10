@@ -106,6 +106,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
         pane.setFocusTraversable(true);
         Platform.runLater(pane::requestFocus);
 
+
         return root;
     }
 
