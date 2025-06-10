@@ -6,6 +6,7 @@ import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.piece_classes.MyEnemy;
 import edu.unc.comp301.pieces.piece_classes.MyObstacle;
 import edu.unc.comp301.pieces.piece_classes.MyPlayerGio;
+import edu.unc.comp301.pieces.requirements.Player;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;

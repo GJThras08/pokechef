@@ -39,13 +39,22 @@ public class GameViewLevel1 implements FXComponent, Observer{
 
         for (int i = 0; i < board.getHeight(); i++) {
             for (int j = 0; j < board.getWidth(); j++) {
+                ImageView iv = new ImageView();
+                iv.setFitWidth(85);
+                iv.setFitHeight(85);
+                pane.add(iv, j, i);
+            }
+        }
+
+        for (int i = 0; i < board.getHeight(); i++) {
+            for (int j = 0; j < board.getWidth(); j++) {
                 Piece piece = board.get(new Posn(i, j));
                 if (piece != null) {
                     if (piece instanceof Player) {
                         System.out.printf("  [render] hero at (%d,%d)%n", i, j);
                     }
                     ImageView iv = new ImageView(new Image(piece.getResourcePath()));
-                    iv.setFitHeight(85  );
+                    iv.setFitHeight(85);
                     iv.setFitWidth(85);
                     pane.add(iv, j, i);
                 }

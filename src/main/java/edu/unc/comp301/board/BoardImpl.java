@@ -1,5 +1,6 @@
 package edu.unc.comp301.board;
 
+import edu.unc.comp301.Observer;
 import edu.unc.comp301.pieces.piece_classes.*;
 import edu.unc.comp301.pieces.requirements.*;
 import edu.unc.comp301.pieces.*;
@@ -132,19 +133,21 @@ public class BoardImpl implements Board {
         }
 
         Piece target = board[newRow][newCol];
-        if (target instanceof Enemy) {
-            board[playerPos.getRow()][playerPos.getCol()] = null;
-            board[newRow][newCol] = (Piece) player;
-            ((Piece) player).setPosn(new Posn(newRow, newCol));
-
-            return new CollisionEvent(1, CollisionEvent.Result.ATTACKED, target);
+        if (target instanceof Obstacle) {
+            return new CollisionEvent(0, CollisionEvent.Result.NONE, target);
         }
+
         board[playerPos.getRow()][playerPos.getCol()] = null;
         board[newRow][newCol] = (Piece) player;
         ((Piece) player).setPosn(new Posn(newRow, newCol));
         System.out.printf("    moving hero from (%d,%d) to (%d,%d)%n",
                 playerPos.getRow(), playerPos.getCol(),
                 newRow, newCol);
+
+        if (target instanceof Enemy) {
+            return new CollisionEvent(1, CollisionEvent.Result.ATTACKED, target);
+        }
+
         return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
     }
 

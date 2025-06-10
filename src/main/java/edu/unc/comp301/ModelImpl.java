@@ -232,6 +232,7 @@ public class ModelImpl implements Model{
         }
         curScore += event.getPoints();
         if (curScore == requiredScore) {
+            System.out.println("REQ SCORE");
             level++;
             startGame();
         }
@@ -241,6 +242,7 @@ public class ModelImpl implements Model{
     @Override
     public void moveDown() {
         CollisionEvent event = board.moveHero(1, 0);
+        System.out.println("    collision: " + event.getResults());
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
@@ -259,6 +261,7 @@ public class ModelImpl implements Model{
     @Override
     public void moveLeft() {
         CollisionEvent event = board.moveHero(0, -1);
+        System.out.println("    collision: " + event.getResults());
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
@@ -277,6 +280,7 @@ public class ModelImpl implements Model{
     @Override
     public void moveRight() {
         CollisionEvent event = board.moveHero(0, 1);
+        System.out.println("    collision: " + event.getResults());
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();

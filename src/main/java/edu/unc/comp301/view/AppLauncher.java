@@ -8,7 +8,18 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 public class AppLauncher extends Application {
+  @Override
+  public void init() {
+    // turn off all INFO (and below) messages from the CSS style manager
+    Logger cssLogger = Logger.getLogger("com.sun.javafx.css.StyleManager");
+    cssLogger.setLevel(Level.WARNING);
+    // or to disable completely: cssLogger.setLevel(Level.OFF);
+  }
+
   @Override
   public void start(Stage stage) {
 
