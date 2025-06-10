@@ -18,6 +18,7 @@ public class BoardImpl implements Board {
     private Piece[][] board;
     private Posn posn;
     private MyPlayerGio player;
+    private int playerRow, playerCol;     // ← track hero pos
 
     public BoardImpl(int width, int height) {
         this.width = width;

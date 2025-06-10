@@ -26,6 +26,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
     private final Controller pc;
     private final Model model;
     private final Stage stage;
+    private final Image heartImg = new Image("pixel-heart.png");
 
     public GameViewLevel1(Controller pc, Model model, Stage stage) {
         this.pc = pc;
@@ -63,8 +64,9 @@ public class GameViewLevel1 implements FXComponent, Observer{
         int numHearts = player.getHealth();
         System.out.println("numHearts: " + numHearts);
 
+        scoreBoard.getChildren().clear();
         for (int i = 0; i < numHearts; i++) {
-            ImageView heart = new ImageView(new Image("pixel-heart.png"));
+            ImageView heart = new ImageView(heartImg);
             heart.setFitWidth(50);
             heart.setFitHeight(50);
             scoreBoard.getChildren().add(heart);
