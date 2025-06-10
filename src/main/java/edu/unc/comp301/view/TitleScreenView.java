@@ -47,6 +47,11 @@ public class TitleScreenView implements FXComponent {
 
         vbox.getChildren().add(startGame);
 
+        Label currentScoreLabel = new Label("Current Score: " + model.getCurScore());
+        currentScoreLabel.getStyleClass().add("score-text");
+        vbox.getChildren().add(currentScoreLabel);
+
+
         Label names = new Label("By Zara and Gio");
         names.getStyleClass().add("name-text");
         vbox.getChildren().add(names);
