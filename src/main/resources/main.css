@@ -64,3 +64,40 @@
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
 }
+
+.overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.8);
+}
+
+.popup {
+    -fx-background-color: white;
+    -fx-padding: 40;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: black;
+    -fx-border-width: 3px;
+    -fx-effect: dropshadow(gaussian, black, 4, 0.4, 2, 2);
+}
+
+.instructions {
+    -fx-font-family: 'Press Start 2P';
+    -fx-font-size: 12px;
+    -fx-text-fill: black;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+    -fx-padding: 10;
+}
+
+.continue-button {
+    -fx-font-family: 'Press Start 2P';
+    -fx-font-size: 12px;
+    -fx-text-fill: white;
+    -fx-background-color: #008000; /* dark green */
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-border-color: black;
+    -fx-border-width: 2px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, black, 2, 0.3, 1, 1);
+}

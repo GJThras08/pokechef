@@ -38,12 +38,36 @@ public class TitleScreenView implements FXComponent {
 
         Button startGame = new Button("Start Game");
         startGame.getStyleClass().add("start-game");
-        startGame.setOnAction(evt -> {
-            pc.startGame(); // actually start the game logic
-            GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
-            model.addView(gameView);
-            view.setScreen(gameView);
-        }) ;
+    startGame.setOnAction(
+        evt -> {
+          StackPane overlay = new StackPane();
+          overlay.getStyleClass().add("overlay");
+          VBox popup = new VBox();
+          popup.getStyleClass().add("popup");
+          popup.setAlignment(Pos.CENTER);
+
+          Label instructions = new Label();
+          instructions.getStyleClass().add("instructions");
+          instructions.setText(
+              "As the village’s most promising young chef, you’ve been entrusted with a vital mission: prepare a legendary feast for the annual Harvest Festival—a tradition that unites the entire community.\n\n"
+                  + "But this isn’t just any meal. You must craft a three-course masterpiece: a mouthwatering appetizer, a hearty entrée, and a show-stopping dessert. Each dish must blend flavor, creativity, and a hint of magic to wow the villagers.\n\n"
+                  + "To gather rare ingredients, venture beyond the kitchen and into the wild. Use the arrow keys to explore forests, fields, and secret groves—and run into enemies to battle them. Defeat these wild creatures to collect key ingredients, but beware—they’ll fight back. \n");
+          instructions.setWrapText(true);
+          instructions.setLineSpacing(8);
+
+          Button continueButton = new Button("Continue");
+          continueButton.getStyleClass().add("continue-button");
+          continueButton.setOnAction(
+              e -> {
+                pc.startGame(); // actually start the game logic
+                GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
+                model.addView(gameView);
+                view.setScreen(gameView);
+              });
+          popup.getChildren().addAll(instructions, continueButton);
+          overlay.getChildren().add(popup);
+          pane.getChildren().add(overlay);
+        });
 
         vbox.getChildren().add(startGame);
 
