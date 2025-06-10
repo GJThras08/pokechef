@@ -16,18 +16,25 @@ public class View implements FXComponent, Observer {
   private final Model model;
   private final Stage stage;
 
+  private FXComponent currentScreen;
+
   public View(Controller pc, Model model, Stage stage) {
     this.pc = pc;
     this.model = model;
     this.stage = stage;
+    this.currentScreen = new TitleScreenView(pc, model, stage, this);
+  }
+
+  public void setScreen(FXComponent screen) {
+    this.currentScreen = screen;
+    Parent root = render();
+    stage.getScene().setRoot(render());
   }
 
     @Override
   public Parent render() {
     stage.setTitle("PokeChef");
-    FXComponent screen = new TitleScreenView(pc, model, stage);
-
-    return screen.render();
+    return currentScreen.render();
   }
 
   @Override

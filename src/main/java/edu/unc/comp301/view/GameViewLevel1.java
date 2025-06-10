@@ -31,7 +31,6 @@ public class GameViewLevel1 implements FXComponent{
     public Parent render() {
         GridPane pane = new GridPane();
         pane.getStyleClass().add("game-view");
-        pc.startGame();
 
 
         Board board = model.getBoard();
@@ -62,7 +61,6 @@ public class GameViewLevel1 implements FXComponent{
 
         pane.setFocusTraversable(true);
 
-        Platform.runLater(() -> pane.requestFocus());
 
         return pane;
     }

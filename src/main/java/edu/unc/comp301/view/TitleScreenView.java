@@ -14,12 +14,13 @@ public class TitleScreenView implements FXComponent {
     private final Controller pc;
     private final Model model;
     private final Stage stage;
+    private final View view;
 
-
-    public TitleScreenView(Controller pc, Model model, Stage stage) {
+    public TitleScreenView(Controller pc, Model model, Stage stage, View view) {
         this.pc = pc;
         this.model = model;
         this.stage = stage;
+        this.view = view;
     }
 
     @Override
@@ -38,9 +39,8 @@ public class TitleScreenView implements FXComponent {
         Button startGame = new Button("Start Game");
         startGame.getStyleClass().add("start-game");
         startGame.setOnAction(evt -> {
-            GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
-            gameView.render();
-            stage.getScene().setRoot(gameView.render());
+            pc.startGame(); // actually start the game logic
+            view.setScreen(new GameViewLevel1(pc, model, stage));
         }) ;
 
         vbox.getChildren().add(startGame);
