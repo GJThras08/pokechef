@@ -5,6 +5,7 @@ import edu.unc.comp301.board.Board;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.controller.Controller;
 import edu.unc.comp301.pieces.Piece;
+import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.input.KeyCode;
@@ -32,8 +33,6 @@ public class GameViewLevel1 implements FXComponent{
         pane.getStyleClass().add("game-view");
         pc.startGame();
 
-        pane.setFocusTraversable(true);
-        pane.requestFocus();
 
         Board board = model.getBoard();
 
@@ -60,6 +59,10 @@ public class GameViewLevel1 implements FXComponent{
             }
             evt.consume();
         });
+
+        pane.setFocusTraversable(true);
+
+        Platform.runLater(() -> pane.requestFocus());
 
         return pane;
     }
