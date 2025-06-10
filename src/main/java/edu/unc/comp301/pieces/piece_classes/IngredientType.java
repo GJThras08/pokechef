@@ -6,8 +6,8 @@ public enum IngredientType {
     CINNAMON  ("Cinnamon", "enemies/cinnamon_enemy.png"),
     EGG       ("Egg", "enemies/egg_enemy.png"),
     FLOUR     ("Flour", "enemies/flour_enemy.png"),
-    LETTUCE   ("Lettuce", "Lettuce.png"),
-    TOMATO    ("Tomato",  "Tomato.png"),
+    LETTUCE   ("Lettuce", "lettuce_enemy.png"),
+    TOMATO    ("Tomato",  "tomato_enemy.png"),
     SUGAR     ("sugar", "enemies/sugar_enemy.png");
 
     // classpath folder where your .png’s live:
