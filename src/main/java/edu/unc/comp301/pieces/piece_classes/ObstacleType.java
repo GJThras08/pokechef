@@ -28,6 +28,6 @@ public enum ObstacleType {
      *         (e.g. "/resources/Fire_Pit.png")
      */
     public String getFilePath() {
-        return BASE_PATH + fileName;
+        return fileName;
     }
 }

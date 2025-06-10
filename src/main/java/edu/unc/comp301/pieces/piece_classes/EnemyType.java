@@ -31,6 +31,6 @@ public enum EnemyType {
      *         (e.g. "/resources/beef_enemy.png")
      */
     public String getFilePath() {
-        return BASE_PATH + fileName;
+        return fileName;
     }
 }

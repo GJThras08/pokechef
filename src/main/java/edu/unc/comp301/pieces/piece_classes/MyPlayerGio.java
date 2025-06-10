@@ -9,7 +9,7 @@ import edu.unc.comp301.pieces.requirements.*;
 public class MyPlayerGio extends APiece implements Player, MovablePiece {
     private int health = 10;
     public MyPlayerGio() {
-        super("Gio", "resources/gio.png");
+        super("Gio", "gio.png");
         this.setPosn(null);
     }
 
