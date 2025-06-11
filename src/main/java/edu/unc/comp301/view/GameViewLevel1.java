@@ -2,17 +2,14 @@ package edu.unc.comp301.view;
 
 import edu.unc.comp301.Model;
 import edu.unc.comp301.Observer;
-import edu.unc.comp301.board.Board;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.controller.Controller;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.requirements.Player;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
-import javafx.scene.control.TitledPane;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.*;
@@ -20,51 +17,109 @@ import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-import java.util.Stack;
+import java.util.*;
 
 public class GameViewLevel1 implements FXComponent, Observer{
 
     private final Controller pc;
     private final Model model;
     private final Stage stage;
+
     private final Image heartImg = new Image("pixel-heart.png");
-    private View view;
+    private final StackPane root;
+    private final ImageView[][] cellViews;
+    private final HBox scoreBoard = new HBox();
+    private final Label scoreValue = new Label();
+    private final Map<String,Image>     imageCache  = new HashMap<>();
+
+
     public GameViewLevel1(Controller pc, Model model, Stage stage) {
         this.pc = pc;
         this.model = model;
         this.stage = stage;
+
+        this.cellViews = new ImageView[model.getBoard().getHeight()][model.getBoard().getWidth()];
+        this.root = buildUI();
+
+        model.addView(this);
     }
 
-    @Override
-    public Parent render() {
-        StackPane root = new StackPane();
+    private Image loadCached(String path) {
+        return imageCache.computeIfAbsent(path, Image::new);
+    }
 
+    private StackPane buildUI() {
+        StackPane root = new StackPane();
         GridPane pane = new GridPane();
-        if (model.getLevel() == 1) {
-            pane.getStyleClass().add("game-view1");
-        }
-        if (model.getLevel() == 2) {
-            pane.getStyleClass().add("game-view2");
-        }
-        if (model.getLevel() == 3) {
-            pane.getStyleClass().add("game-view3");
+
+        applyLevelStyle(root, model.getLevel());
+
+        for (int r = 0; r < cellViews.length; r++) {
+            for (int c = 0; c < cellViews[0].length; c++) {
+                ImageView iv = new ImageView();
+                iv.setFitHeight(85);
+                iv.setFitWidth(85);
+                pane.add(iv, c, r);
+                cellViews[r][c] = iv;
+            }
         }
         root.getChildren().add(pane);
 
-        HBox scoreBoard = new HBox();
         scoreBoard.getStyleClass().add("scoreboard");
-
-
-        root.getChildren().add(scoreBoard);
         StackPane.setAlignment(scoreBoard, Pos.TOP_CENTER);
+        scoreValue.getStyleClass().add("score-text");
+        root.getChildren().add(scoreBoard);
 
+        refreshScoreboard();
+        refreshBoard();
 
-        Board board = model.getBoard();
+        pane.setOnKeyPressed((KeyEvent evt) -> {
+            KeyCode code = evt.getCode();
+            switch (code) {
+                case UP -> pc.moveUp();
+                case DOWN -> pc.moveDown();
+                case LEFT -> pc.moveLeft();
+                case RIGHT -> pc.moveRight();
+                default -> {}
+            }
+            evt.consume();
+        });
+        pane.setFocusTraversable(true);
+        Platform.runLater(pane::requestFocus);
+
+        return root;
+    }
+
+    private void applyLevelStyle(StackPane root, int level) {
+        // remove any old style
+        root.getStyleClass().removeAll("game-view1","game-view2","game-view3");
+        // add the one that matches current level
+        switch (level) {
+            case 1 -> root.getStyleClass().add("game-view1");
+            case 2 -> root.getStyleClass().add("game-view2");
+            case 3 -> root.getStyleClass().add("game-view3");
+            default -> {}
+        }
+    }
+
+    private void refreshBoard() {
+        for (int r = 0; r < cellViews.length; r++) {
+            for (int c = 0; c < cellViews[0].length; c++) {
+                Piece p = model.getBoard().get(new Posn(r, c));
+                ImageView iv = cellViews[r][c];
+                iv.setImage(p == null
+                        ? null
+                        : loadCached(p.getResourcePath()));
+            }
+        }
+    }
+
+    private void refreshScoreboard() {
+        scoreBoard.getChildren().clear();
+
+        // hearts
         Player player = model.getBoard().getPlayer();
         int numHearts = player.getHealth();
-        System.out.println("numHearts: " + numHearts);
-
-        scoreBoard.getChildren().clear();
         for (int i = 0; i < numHearts; i++) {
             ImageView heart = new ImageView(heartImg);
             heart.setFitWidth(50);
@@ -72,19 +127,13 @@ public class GameViewLevel1 implements FXComponent, Observer{
             scoreBoard.getChildren().add(heart);
         }
 
-
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
         scoreBoard.getChildren().add(spacer);
 
         Label scoreLabel = new Label("Score: ");
         scoreLabel.getStyleClass().add("score-text");
-        Label scoreValue = new Label(Integer.toString(model.getTotalScore()));
-        scoreValue.getStyleClass().add("score-text");
-
         scoreBoard.getChildren().addAll(scoreLabel, scoreValue);
-
-
 
         // INGREDIENT TASK LIST - TO IMPLEMENT LATER
 //        VBox ingredientList = new VBox();
@@ -120,55 +169,11 @@ public class GameViewLevel1 implements FXComponent, Observer{
 //            ingredientList.getChildren().addAll(cinnamon, egg, sugar, flour);
 //        }
 
+        scoreValue.setText(Integer.toString(model.getTotalScore()));
+    }
 
-        for (int i = 0; i < board.getHeight(); i++) {
-            for (int j = 0; j < board.getWidth(); j++) {
-                ImageView iv = new ImageView();
-                iv.setFitWidth(85);
-                iv.setFitHeight(85);
-                pane.add(iv, j, i);
-            }
-        }
-
-        for (int i = 0; i < board.getHeight(); i++) {
-            for (int j = 0; j < board.getWidth(); j++) {
-                Piece piece = board.get(new Posn(i, j));
-                if (piece != null) {
-                    if (piece instanceof Player) {
-                        System.out.printf("  [render] hero at (%d,%d)%n", i, j);
-                    }
-                    ImageView iv = new ImageView(new Image(piece.getResourcePath()));
-                    iv.setFitHeight(85);
-                    iv.setFitWidth(85);
-                    pane.add(iv, j, i);
-                }
-            }
-        }
-
-        pane.setOnKeyPressed((KeyEvent evt) -> {
-            System.out.println(evt.getCode());
-            KeyCode code = evt.getCode();
-            switch (code) {
-                case UP -> pc.moveUp();
-                case DOWN -> pc.moveDown();
-                case LEFT -> pc.moveLeft();
-                case RIGHT -> pc.moveRight();
-                default -> {}
-            }
-            evt.consume();
-        });
-
-        pane.setFocusTraversable(true);
-        Platform.runLater(pane::requestFocus);
-
-        if (model.getLevel() == 4) {
-            View view = new View(pc, model, stage);
-            TitleScreenView titleScreen = new TitleScreenView(pc, model, stage, view);
-            model.addView(titleScreen);
-            view.setScreen(titleScreen);
-            model.setLevel(1);
-            Platform.runLater(() -> stage.getScene().setRoot(titleScreen.render()));
-        }
+    @Override
+    public Parent render() {
         return root;
     }
 
@@ -176,9 +181,21 @@ public class GameViewLevel1 implements FXComponent, Observer{
     public void update() {
         System.out.println("View.update() fired");
         Platform.runLater(() -> {
-            Parent newRoot = render();
-            stage.getScene().setRoot(newRoot);
-            newRoot.requestFocus();
+            refreshScoreboard();
+            refreshBoard();
+            applyLevelStyle(root, model.getLevel());
+
+            for (int r = 0; r < cellViews.length; r++) {
+                for (int c = 0; c < cellViews[0].length; c++) {
+                    Piece piece = model.getBoard().get(new Posn(r, c));
+                    ImageView iv = cellViews[r][c];
+                    if (piece == null) {
+                        iv.setImage(null);
+                    } else {
+                        iv.setImage(loadCached(piece.getResourcePath()));
+                    }
+                }
+            }
         });
     }
 
