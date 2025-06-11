@@ -10,8 +10,8 @@ import edu.unc.comp301.pieces.piece_classes.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static edu.unc.comp301.Model.STATUS.*;
 import static edu.unc.comp301.Model.STATUS.GAME_OVER;
-import static edu.unc.comp301.Model.STATUS.IN_PROGRESS;
 import static edu.unc.comp301.pieces.CollisionEvent.Result.*;
 
 public class ModelImpl implements Model{
@@ -242,6 +242,9 @@ public class ModelImpl implements Model{
         status = GAME_OVER;
     }
 
+    public void setWin() {
+        status = LEVEL_FINISHED;
+    }
     public void isWon() {
         if (level == 3 && curScore == requiredScore) {
             endGame();
@@ -299,7 +302,9 @@ public class ModelImpl implements Model{
         updateViews();
     }
     public void checkFinishedLevel() {
-        if (level == 1.5) {}
+        if (level == 1.5) {
+            status = LEVEL_FINISHED;
+        }
     }
     @Override
     public void moveDown() {
