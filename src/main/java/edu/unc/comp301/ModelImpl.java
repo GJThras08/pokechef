@@ -298,7 +298,9 @@ public class ModelImpl implements Model{
         }
         updateViews();
     }
-
+    public void checkFinishedLevel() {
+        if (level == 1.5) {}
+    }
     @Override
     public void moveDown() {
         CollisionEvent event = board.moveHero(1, 0);
