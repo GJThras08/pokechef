@@ -62,6 +62,8 @@ public class BoardImpl implements Board {
         Posn playerPos = new Posn(height / 2, width / 2);
         this.player.setPosn(playerPos);
         board[playerPos.getRow()][playerPos.getCol()] = this.player;
+        this.playerRow = playerPos.getRow();
+        this.playerCol = playerPos.getCol();
 
         for (int i = 0; i < enemies.size(); i++) {
             randomizePlacement(enemies.get(i));
@@ -111,25 +113,12 @@ public class BoardImpl implements Board {
 
     @Override
     public CollisionEvent moveHero(int drow, int dcol) {
-        System.out.println(drow + " " + dcol);
-        Posn playerPos = null;
-        Player player = null;
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
-                Piece piece = board[row][col];
-                if (piece instanceof Player) {
-                    playerPos = new Posn(row, col);
-                    player = (Player) piece;
-                    break;
-                }
-            }
-            if (playerPos != null) break;
-        }
-        if (playerPos == null) {
-            return new CollisionEvent(0, CollisionEvent.Result.NONE, null);
-        }
-        int newRow = playerPos.getRow() + drow;
-        int newCol = playerPos.getCol() + dcol;
+
+        int oldRow = playerRow;
+        int oldCol = playerCol;
+
+        int newRow = playerRow + drow;
+        int newCol = playerCol + dcol;
 
         // check bounds
         if (newRow < 0 || newRow >= height || newCol < 0 || newCol >= width) {
@@ -141,12 +130,11 @@ public class BoardImpl implements Board {
             return new CollisionEvent(0, CollisionEvent.Result.NONE, target);
         }
 
-        board[playerPos.getRow()][playerPos.getCol()] = null;
+        board[oldRow][oldCol] = null;
         board[newRow][newCol] = (Piece) player;
         ((Piece) player).setPosn(new Posn(newRow, newCol));
-        System.out.printf("    moving hero from (%d,%d) to (%d,%d)%n",
-                playerPos.getRow(), playerPos.getCol(),
-                newRow, newCol);
+        playerRow = newRow;
+        playerCol = newCol;
 
         if (target instanceof Enemy) {
             return new CollisionEvent(1, CollisionEvent.Result.ATTACKED, target);
