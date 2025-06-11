@@ -185,13 +185,7 @@ public class BoardImpl implements Board {
             if (target instanceof MyObstacle || target instanceof MyEnemy) {
                 continue;
             }
-            if (target instanceof Player) {
-                board[row][col] = null;
-                board[newRow][newCol] = target;
-                enemy.setPosn(new Posn(newRow, newCol));
 
-                return new CollisionEvent(1, CollisionEvent.Result.ATTACKED, enemy);
-            }
 
             if (target == null) {
                 board[row][col] = null;
