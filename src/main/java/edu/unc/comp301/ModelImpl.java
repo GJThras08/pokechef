@@ -1,14 +1,11 @@
 package edu.unc.comp301;
 
-import edu.unc.comp301.Model;
 import edu.unc.comp301.board.Board;
 import edu.unc.comp301.board.BoardImpl;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.pieces.CollisionEvent;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.piece_classes.*;
-import edu.unc.comp301.pieces.requirements.Enemy;
-import jdk.nio.mapmode.ExtendedMapMode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -92,6 +89,7 @@ public class ModelImpl implements Model{
     public BoardImpl getBoard() {
         return (BoardImpl) board;
     }
+
 
     @Override
     public void startGame() {
@@ -285,6 +283,7 @@ public class ModelImpl implements Model{
             isWon();
         }
         handleEnemyEvent(board.moveEnemies());
+        checkHealth();
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
@@ -313,6 +312,7 @@ public class ModelImpl implements Model{
             isWon();
         }
         handleEnemyEvent(board.moveEnemies());
+        checkHealth();
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
@@ -340,6 +340,7 @@ public class ModelImpl implements Model{
             isWon();
         }
         handleEnemyEvent(board.moveEnemies());
+        checkHealth();
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
@@ -369,6 +370,7 @@ public class ModelImpl implements Model{
             isWon();
         }
         handleEnemyEvent(board.moveEnemies());
+        checkHealth();
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
@@ -377,12 +379,21 @@ public class ModelImpl implements Model{
         }
         updateViews();
     }
+    public void checkHealth() {
+        if (player.getHealth() <= 0) {
+            endGame();
+        }
+    }
 
     @Override
     public void addView(Observer view) {
         views.add(view);
     }
 
+    @Override
+    public void removeAllViews() {
+        views.clear();
+    }
     public void updateViews() {
         for (Observer view : views) {
             view.update();

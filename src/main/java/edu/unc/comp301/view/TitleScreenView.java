@@ -66,8 +66,10 @@ public class TitleScreenView implements FXComponent, Observer {
           continueButton.getStyleClass().add("continue-button");
           continueButton.setOnAction(
               e -> {
+                  model.removeAllViews();
                 pc.startGame(); // actually start the game logic
                 GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
+
                 model.addView(gameView);
                 view.setScreen(gameView);
 

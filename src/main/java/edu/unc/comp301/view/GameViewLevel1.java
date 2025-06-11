@@ -181,6 +181,15 @@ public class GameViewLevel1 implements FXComponent, Observer{
     public void update() {
         System.out.println("View.update() fired");
         Platform.runLater(() -> {
+            if (model.getStatus() == Model.STATUS.GAME_OVER) {
+                System.out.println("Game over detected. Switching to TitleScreenView.");
+                TitleScreenView gameOverView = new TitleScreenView(pc, model, stage, new View(pc, model, stage)); // or reuse existing View if you have one
+                model.addView(gameOverView);
+                Parent gameOverRoot = gameOverView.render();
+                stage.getScene().setRoot(gameOverRoot);
+                gameOverRoot.requestFocus();
+                return;
+            }
             refreshScoreboard();
             refreshBoard();
             applyLevelStyle(root, model.getLevel());

@@ -39,6 +39,8 @@ public interface Model extends Subject {
 
   void setLevel(int level);
 
+  void removeAllViews();
+
   enum STATUS {
     END_GAME,
     IN_PROGRESS,
