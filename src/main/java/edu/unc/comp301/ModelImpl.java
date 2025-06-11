@@ -104,6 +104,7 @@ public class ModelImpl implements Model{
         status = IN_PROGRESS;
         curScore = 0;
         int currentHealth = 10;
+
         if (level == 1) {
             requiredScore = 2;
             this.totalScore = 0;
@@ -254,6 +255,16 @@ public class ModelImpl implements Model{
             endGame();
         }
     }
+    private void handleEnemyEvent(CollisionEvent event) {
+        if (event.getResults() == ATTACKED) {
+            MyEnemy enemy = (MyEnemy) event.getPiece();
+            int attackPower = enemy.getAttackPower();
+            player.setHealth(player.getHealth() - attackPower);
+            totalScore++;
+            isLost();
+            isWon();
+        }
+    }
 
     @Override
     public void moveUp() {
@@ -273,6 +284,8 @@ public class ModelImpl implements Model{
             isLost();
             isWon();
         }
+        handleEnemyEvent(board.moveEnemies());
+
         curScore += event.getPoints();
         if (curScore == requiredScore) {
             System.out.println("REQ SCORE");
@@ -299,6 +312,8 @@ public class ModelImpl implements Model{
             isLost();
             isWon();
         }
+        handleEnemyEvent(board.moveEnemies());
+
         curScore += event.getPoints();
         if (curScore == requiredScore) {
             level++;
@@ -324,6 +339,8 @@ public class ModelImpl implements Model{
             isLost();
             isWon();
         }
+        handleEnemyEvent(board.moveEnemies());
+
         curScore += event.getPoints();
         if (curScore == requiredScore) {
             level++;
@@ -351,6 +368,8 @@ public class ModelImpl implements Model{
             isLost();
             isWon();
         }
+        handleEnemyEvent(board.moveEnemies());
+
         curScore += event.getPoints();
         if (curScore == requiredScore) {
             level++;

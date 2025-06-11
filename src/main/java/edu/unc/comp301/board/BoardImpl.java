@@ -165,6 +165,8 @@ public class BoardImpl implements Board {
             int col = oldPos.getCol();
 
             // 0 = up, 1 = down, 2 = left, 3 = right
+            if (board[row][col] != enemy) continue;
+
             int dir = rand.nextInt(4);
             int drow = 0;
             int dcol = 0;
@@ -183,15 +185,13 @@ public class BoardImpl implements Board {
             if (target instanceof MyObstacle || target instanceof MyEnemy) {
                 continue;
             }
-            if (target instanceof Player) {
+
+            if (target == null) {
                 board[row][col] = null;
                 board[newRow][newCol] = enemy;
                 enemy.setPosn(new Posn(newRow, newCol));
-                return new CollisionEvent(0, CollisionEvent.Result.ATTACKED, target);
             }
-            board[row][col] = null;
-            board[newRow][newCol] = enemy;
-            enemy.setPosn(new Posn(newRow, newCol));
+
         }
         return new CollisionEvent(0, CollisionEvent.Result.NONE, null);
     }
