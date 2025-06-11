@@ -49,6 +49,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
     }
 
     private StackPane buildUI() {
+
         StackPane root = new StackPane();
         GridPane pane = new GridPane();
 
@@ -182,7 +183,6 @@ public class GameViewLevel1 implements FXComponent, Observer{
         System.out.println("View.update() fired");
         Platform.runLater(() -> {
             if (model.getStatus() == Model.STATUS.GAME_OVER) {
-                System.out.println("Game over detected. Switching to TitleScreenView.");
                 TitleScreenView gameOverView = new TitleScreenView(pc, model, stage, new View(pc, model, stage)); // or reuse existing View if you have one
                 model.addView(gameOverView);
                 Parent gameOverRoot = gameOverView.render();

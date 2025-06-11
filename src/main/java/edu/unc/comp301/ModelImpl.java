@@ -192,16 +192,16 @@ public class ModelImpl implements Model{
             requiredScore = 4;
 
             EnemyType cinnamon = EnemyType.CINNAMON;
-            MyEnemy evilCinnamon = new MyEnemy(cinnamon, 3);
+            MyEnemy evilCinnamon = new MyEnemy(cinnamon, 1);
 
             EnemyType flour = EnemyType.FLOUR;
-            MyEnemy evilFlour = new MyEnemy(flour, 3);
+            MyEnemy evilFlour = new MyEnemy(flour, 1);
 
             EnemyType egg = EnemyType.EGG;
-            MyEnemy evilEgg = new MyEnemy(egg, 3);
+            MyEnemy evilEgg = new MyEnemy(egg, 1);
 
             EnemyType sugar = EnemyType.SUGAR;
-            MyEnemy evilSugar = new MyEnemy(sugar, 3);
+            MyEnemy evilSugar = new MyEnemy(sugar, 1);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilCinnamon);
@@ -245,6 +245,7 @@ public class ModelImpl implements Model{
     public void isWon() {
         if (level == 3 && curScore == requiredScore) {
             endGame();
+            updateViews();
         }
     }
 
@@ -287,9 +288,13 @@ public class ModelImpl implements Model{
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            System.out.println("REQ SCORE");
-            level++;
-            startGame();
+            if (level == 3) {
+                isWon();
+                updateViews();
+            } else {
+                level++;
+                startGame();
+            }
         }
         updateViews();
     }
@@ -316,8 +321,13 @@ public class ModelImpl implements Model{
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            level++;
-            startGame();
+            if (level == 3) {
+                isWon();
+                updateViews();
+            } else {
+                level++;
+                startGame();
+            }
         }
         updateViews();
     }
@@ -344,8 +354,13 @@ public class ModelImpl implements Model{
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            level++;
-            startGame();
+            if (level == 3) {
+                isWon();
+                updateViews();
+            } else {
+                level++;
+                startGame();
+            }
         }
         updateViews();
     }
@@ -374,8 +389,13 @@ public class ModelImpl implements Model{
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            level++;
-            startGame();
+            if (level == 3) {
+                isWon();
+                updateViews();
+            } else {
+                level++;
+                startGame();
+            }
         }
         updateViews();
     }
