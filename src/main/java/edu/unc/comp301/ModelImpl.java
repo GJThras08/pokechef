@@ -266,117 +266,143 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveUp() {
-        CollisionEvent event = board.moveHero(-1, 0);
+        CollisionEvent heroEvent = board.moveHero(-1, 0);
         player = board.getPlayer();
-        System.out.println("    collision: " + event.getResults());
-        if (event.getResults() == HEALED) {
-            player.setHealth(player.getHealth() +1);
-        }
-        if (event.getResults() == ATTACKED) {
-            MyEnemy target = (MyEnemy)event.getPiece();
+        System.out.println("    hero collision: " + heroEvent.getResults());
+
+        if (heroEvent.getResults() == HEALED) {
+            player.setHealth(player.getHealth() + 1);
+        } else if (heroEvent.getResults() == ATTACKED) {
+            MyEnemy target = (MyEnemy) heroEvent.getPiece();
             int attackPower = target.getAttackPower();
             player.setHealth(player.getHealth() - attackPower);
-            MyEnemy enemy = (MyEnemy) event.getPiece();
-            enemy.setHealth(enemy.getHealth() -1);
+            target.setHealth(target.getHealth() - 1);
             totalScore++;
-            isLost();
-            isWon();
         }
-        handleEnemyEvent(board.moveEnemies());
-        checkHealth();
 
-        curScore += event.getPoints();
-        if (curScore == requiredScore) {
-            System.out.println("REQ SCORE");
+        CollisionEvent enemyEvent = board.moveEnemies();
+        System.out.println("    enemy collision: " + enemyEvent.getResults());
+        if (enemyEvent.getResults() == ATTACKED) {
+            handleEnemyEvent(enemyEvent);
+        }
+
+        curScore += heroEvent.getPoints() + enemyEvent.getPoints();
+        System.out.println("    heroEvent.getPoints(): " + heroEvent.getPoints());
+        System.out.println("    enemyEvent.getPoints(): " + enemyEvent.getPoints());
+
+        if (curScore >= requiredScore) {
             level++;
             startGame();
         }
+
+        checkHealth();
         updateViews();
     }
 
+
     @Override
     public void moveDown() {
-        CollisionEvent event = board.moveHero(1, 0);
+        CollisionEvent heroEvent = board.moveHero(1, 0);
         player = board.getPlayer();
-        System.out.println("    collision: " + event.getResults());
-        if (event.getResults() == HEALED) {
-            player.setHealth(player.getHealth() +1);
-        }
-        if (event.getResults() == ATTACKED) {
-            MyEnemy target = (MyEnemy)event.getPiece();
-            int attackPower = target.getAttackPower();
-            player.setHealth(player.getHealth() - attackPower);            MyEnemy enemy = (MyEnemy) event.getPiece();
-            enemy.setHealth(enemy.getHealth() -1);
-            totalScore++;
-            isLost();
-            isWon();
-        }
-        handleEnemyEvent(board.moveEnemies());
-        checkHealth();
+        System.out.println("    hero collision: " + heroEvent.getResults());
 
-        curScore += event.getPoints();
-        if (curScore == requiredScore) {
+        if (heroEvent.getResults() == HEALED) {
+            player.setHealth(player.getHealth() + 1);
+        } else if (heroEvent.getResults() == ATTACKED) {
+            MyEnemy target = (MyEnemy) heroEvent.getPiece();
+            int attackPower = target.getAttackPower();
+            player.setHealth(player.getHealth() - attackPower);
+            target.setHealth(target.getHealth() - 1);
+            totalScore++;
+        }
+
+        CollisionEvent enemyEvent = board.moveEnemies();
+        System.out.println("    enemy collision: " + enemyEvent.getResults());
+        if (enemyEvent.getResults() == ATTACKED) {
+            handleEnemyEvent(enemyEvent);
+        }
+
+        curScore += heroEvent.getPoints() + enemyEvent.getPoints();
+        System.out.println("    heroEvent.getPoints(): " + heroEvent.getPoints());
+        System.out.println("    enemyEvent.getPoints(): " + enemyEvent.getPoints());
+
+        if (curScore >= requiredScore) {
             level++;
             startGame();
         }
+
+        checkHealth();
         updateViews();
     }
 
     @Override
     public void moveLeft() {
-        CollisionEvent event = board.moveHero(0, -1);
-        System.out.println("    collision: " + event.getResults());
+        CollisionEvent heroEvent = board.moveHero(0, -1);
         player = board.getPlayer();
-        if (event.getResults() == HEALED) {
-            player.setHealth(player.getHealth() +1);
-        }
-        if (event.getResults() == ATTACKED) {
-            MyEnemy target = (MyEnemy)event.getPiece();
-            int attackPower = target.getAttackPower();
-            player.setHealth(player.getHealth() - attackPower);            MyEnemy enemy = (MyEnemy) event.getPiece();
-            enemy.setHealth(enemy.getHealth() -1);
-            totalScore++;
-            isLost();
-            isWon();
-        }
-        handleEnemyEvent(board.moveEnemies());
-        checkHealth();
+        System.out.println("    hero collision: " + heroEvent.getResults());
 
-        curScore += event.getPoints();
-        if (curScore == requiredScore) {
+        if (heroEvent.getResults() == HEALED) {
+            player.setHealth(player.getHealth() + 1);
+        } else if (heroEvent.getResults() == ATTACKED) {
+            MyEnemy target = (MyEnemy) heroEvent.getPiece();
+            int attackPower = target.getAttackPower();
+            player.setHealth(player.getHealth() - attackPower);
+            target.setHealth(target.getHealth() - 1);
+            totalScore++;
+        }
+
+        CollisionEvent enemyEvent = board.moveEnemies();
+        System.out.println("    enemy collision: " + enemyEvent.getResults());
+        if (enemyEvent.getResults() == ATTACKED) {
+            handleEnemyEvent(enemyEvent);
+        }
+
+        curScore += heroEvent.getPoints() + enemyEvent.getPoints();
+        System.out.println("    heroEvent.getPoints(): " + heroEvent.getPoints());
+        System.out.println("    enemyEvent.getPoints(): " + enemyEvent.getPoints());
+
+        if (curScore >= requiredScore) {
             level++;
             startGame();
         }
+
+        checkHealth();
         updateViews();
     }
 
     @Override
     public void moveRight() {
-        CollisionEvent event = board.moveHero(0, 1);
+        CollisionEvent heroEvent = board.moveHero(0, 1);
 
-        if (event.getResults() == HEALED) {
-            player.setHealth(player.getHealth() +1);
-        }
-        if (event.getResults() == ATTACKED) {
-            MyEnemy target = (MyEnemy)event.getPiece();
+        player = board.getPlayer();
+        System.out.println("    hero collision: " + heroEvent.getResults());
+
+        if (heroEvent.getResults() == HEALED) {
+            player.setHealth(player.getHealth() + 1);
+        } else if (heroEvent.getResults() == ATTACKED) {
+            MyEnemy target = (MyEnemy) heroEvent.getPiece();
             int attackPower = target.getAttackPower();
             player.setHealth(player.getHealth() - attackPower);
-            player = board.getPlayer();
-            player.setHealth(player.getHealth() -1);
-            MyEnemy enemy = (MyEnemy) event.getPiece();
-            enemy.setHealth(enemy.getHealth() -1);
+            target.setHealth(target.getHealth() - 1);
             totalScore++;
-            isLost();
-            isWon();
         }
-        handleEnemyEvent(board.moveEnemies());
-        checkHealth();
 
-        curScore += event.getPoints();
-        if (curScore == requiredScore) {
+        CollisionEvent enemyEvent = board.moveEnemies();
+        System.out.println("    enemy collision: " + enemyEvent.getResults());
+        if (enemyEvent.getResults() == ATTACKED) {
+            handleEnemyEvent(enemyEvent);
+        }
+
+        curScore += heroEvent.getPoints() + enemyEvent.getPoints();
+        System.out.println("    heroEvent.getPoints(): " + heroEvent.getPoints());
+        System.out.println("    enemyEvent.getPoints(): " + enemyEvent.getPoints());
+
+        if (curScore >= requiredScore) {
             level++;
             startGame();
         }
+
+        checkHealth();
         updateViews();
     }
     public void checkHealth() {
