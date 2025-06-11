@@ -15,8 +15,7 @@ import java.util.List;
 
 import static edu.unc.comp301.Model.STATUS.GAME_OVER;
 import static edu.unc.comp301.Model.STATUS.IN_PROGRESS;
-import static edu.unc.comp301.pieces.CollisionEvent.Result.ATTACKED;
-import static edu.unc.comp301.pieces.CollisionEvent.Result.NEXT_LEVEL;
+import static edu.unc.comp301.pieces.CollisionEvent.Result.*;
 
 public class ModelImpl implements Model{
     List<Observer> views = new ArrayList<>();
@@ -114,10 +113,10 @@ public class ModelImpl implements Model{
             int lvl1_attackPower = 1;
 
             EnemyType lettuce_type = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(lvl1_health, lvl1_attackPower, lettuce_type);
+            MyEnemy evilLettuce = new MyEnemy(lettuce_type, 1);
 
             EnemyType tomato_type = EnemyType.TOMATO;
-            MyEnemy evilTomato = new MyEnemy(lvl1_health, lvl1_attackPower, tomato_type);
+            MyEnemy evilTomato = new MyEnemy(tomato_type, 1);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilLettuce);
@@ -131,7 +130,13 @@ public class ModelImpl implements Model{
             obstacles.add(tree1);
             obstacles.add(tree2);
 
-            board.init(enemies, obstacles);
+            ArrayList<HealthBuff> healthBuffs = new ArrayList<HealthBuff>();
+            for (int i = 0; i < 3; i++) {
+                HealthBuff healthPot = new HealthBuff();
+                healthBuffs.add(healthPot);
+            }
+
+            board.init(enemies, obstacles, healthBuffs);
             player = board.getPlayer();
             board.getPlayer().setHealth(currentHealth);
 
@@ -143,17 +148,14 @@ public class ModelImpl implements Model{
             board = new BoardImpl(width, height);
             requiredScore = 3;
 
-            int lvl2_health = 2;
-            int lvl2_attackPower = 2;
-
             EnemyType beef = EnemyType.BEEF;
-            MyEnemy evilBeef = new MyEnemy(lvl2_health, lvl2_attackPower, beef);
+            MyEnemy evilBeef = new MyEnemy(beef, 2);
 
             EnemyType buns = EnemyType.BUNS;
-            MyEnemy evilBuns = new MyEnemy(lvl2_health, lvl2_attackPower, buns);
+            MyEnemy evilBuns = new MyEnemy(buns, 2);
 
             EnemyType lettuce = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(lvl2_health, lvl2_attackPower, lettuce);
+            MyEnemy evilLettuce = new MyEnemy(lettuce, 2);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilLettuce);
@@ -171,7 +173,13 @@ public class ModelImpl implements Model{
             obstacles.add(rock1);
             obstacles.add(rock2);
 
-            board.init(enemies, obstacles);
+            ArrayList<HealthBuff> healthBuffs = new ArrayList<HealthBuff>();
+            for (int i = 0; i < 4; i++) {
+                HealthBuff healthPot = new HealthBuff();
+                healthBuffs.add(healthPot);
+            }
+
+            board.init(enemies, obstacles, healthBuffs);
             currentHealth = player.getHealth();
             player = board.getPlayer();
 
@@ -183,20 +191,17 @@ public class ModelImpl implements Model{
             board = new BoardImpl(width, height);
             requiredScore = 4;
 
-            int lvl3_health = 3;
-            int lvl3_attackPower = 3;
-
             EnemyType cinnamon = EnemyType.CINNAMON;
-            MyEnemy evilCinnamon = new MyEnemy(lvl3_health, lvl3_attackPower, cinnamon);
+            MyEnemy evilCinnamon = new MyEnemy(cinnamon, 3);
 
             EnemyType flour = EnemyType.FLOUR;
-            MyEnemy evilFlour = new MyEnemy(lvl3_health, lvl3_attackPower, flour);
+            MyEnemy evilFlour = new MyEnemy(flour, 3);
 
             EnemyType egg = EnemyType.EGG;
-            MyEnemy evilEgg = new MyEnemy(lvl3_health, lvl3_attackPower, egg);
+            MyEnemy evilEgg = new MyEnemy(egg, 3);
 
             EnemyType sugar = EnemyType.SUGAR;
-            MyEnemy evilSugar = new MyEnemy(lvl3_health, lvl3_attackPower, sugar);
+            MyEnemy evilSugar = new MyEnemy(sugar, 3);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilCinnamon);
@@ -215,7 +220,13 @@ public class ModelImpl implements Model{
             obstacles.add(fireRock1);
             obstacles.add(fireRock2);
 
-            board.init(enemies, obstacles);
+            ArrayList<HealthBuff> healthBuffs = new ArrayList<HealthBuff>();
+            for (int i = 0; i < 5; i++) {
+                HealthBuff healthPot = new HealthBuff();
+                healthBuffs.add(healthPot);
+            }
+
+            board.init(enemies, obstacles, healthBuffs);
             currentHealth = player.getHealth();
             player = board.getPlayer();
 
@@ -248,8 +259,13 @@ public class ModelImpl implements Model{
         CollisionEvent event = board.moveHero(-1, 0);
         player = board.getPlayer();
         System.out.println("    collision: " + event.getResults());
+        if (event.getResults() == HEALED) {
+            player.setHealth(player.getHealth() +1);
+        }
         if (event.getResults() == ATTACKED) {
-            player.setHealth(player.getHealth() -1);
+            MyEnemy target = (MyEnemy)event.getPiece();
+            int attackPower = target.getAttackPower();
+            player.setHealth(player.getHealth() - attackPower);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
@@ -270,9 +286,13 @@ public class ModelImpl implements Model{
         CollisionEvent event = board.moveHero(1, 0);
         player = board.getPlayer();
         System.out.println("    collision: " + event.getResults());
+        if (event.getResults() == HEALED) {
+            player.setHealth(player.getHealth() +1);
+        }
         if (event.getResults() == ATTACKED) {
-            player.setHealth(player.getHealth() -1);
-            MyEnemy enemy = (MyEnemy) event.getPiece();
+            MyEnemy target = (MyEnemy)event.getPiece();
+            int attackPower = target.getAttackPower();
+            player.setHealth(player.getHealth() - attackPower);            MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
             isLost();
@@ -291,9 +311,13 @@ public class ModelImpl implements Model{
         CollisionEvent event = board.moveHero(0, -1);
         System.out.println("    collision: " + event.getResults());
         player = board.getPlayer();
+        if (event.getResults() == HEALED) {
+            player.setHealth(player.getHealth() +1);
+        }
         if (event.getResults() == ATTACKED) {
-            player.setHealth(player.getHealth() -1);
-            MyEnemy enemy = (MyEnemy) event.getPiece();
+            MyEnemy target = (MyEnemy)event.getPiece();
+            int attackPower = target.getAttackPower();
+            player.setHealth(player.getHealth() - attackPower);            MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
             isLost();
@@ -310,9 +334,15 @@ public class ModelImpl implements Model{
     @Override
     public void moveRight() {
         CollisionEvent event = board.moveHero(0, 1);
-        System.out.println("    collision: " + event.getResults());
-        player = board.getPlayer();
+
+        if (event.getResults() == HEALED) {
+            player.setHealth(player.getHealth() +1);
+        }
         if (event.getResults() == ATTACKED) {
+            MyEnemy target = (MyEnemy)event.getPiece();
+            int attackPower = target.getAttackPower();
+            player.setHealth(player.getHealth() - attackPower);
+            player = board.getPlayer();
             player.setHealth(player.getHealth() -1);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);

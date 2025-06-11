@@ -49,7 +49,7 @@ public class BoardImpl implements Board {
     }
 
     //Init
-    public void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> obstacles) {
+    public void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> obstacles, ArrayList<HealthBuff> healthBuffs) {
         for (int i = 0; i < this.height; i++) {
             for (int j = 0; j < this.width; j++) {
                 board[i][j] = null;
@@ -68,6 +68,9 @@ public class BoardImpl implements Board {
         }
         for (int i = 0; i < obstacles.size(); i++) {
             randomizePlacement(obstacles.get(i));
+        }
+        for (int i = 0; i < healthBuffs.size(); i++) {
+            randomizePlacement(healthBuffs.get(i));
         }
     }
 
@@ -147,6 +150,10 @@ public class BoardImpl implements Board {
 
         if (target instanceof Enemy) {
             return new CollisionEvent(1, CollisionEvent.Result.ATTACKED, target);
+        }
+
+        if (target instanceof HealthBuff) {
+            return new CollisionEvent(0, CollisionEvent.Result.HEALED, target);
         }
 
         return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);

@@ -7,9 +7,10 @@ import edu.unc.comp301.pieces.*;
 import javax.swing.text.Position;
 
 public class MyEnemy extends APiece implements MovablePiece, Enemy {
-    int health;
-    int attackPower;
-    EnemyType enemyType;
+    private int health;
+    private int attackPower;
+    private EnemyType enemyType;
+    private int level;
 
     public MyEnemy() {
         super("Default Enemy", "/lettuce.png");
@@ -18,11 +19,26 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
         this.setPosn(null);
     }
 
-    public MyEnemy(int health, int attackPower, EnemyType ingredientType) {
+    public MyEnemy(EnemyType ingredientType, int level) {
         super(ingredientType.toString(), ingredientType.getFilePath());
-        this.health = health;
         this.enemyType = ingredientType;
         this.setPosn(null);
+
+        switch(level) {
+            case 1 :
+                attackPower = 1;
+                health = 1;
+                break;
+            case 2:
+                attackPower = 2;
+                health = 2;
+                break;
+            case 3:
+                attackPower = 3;
+                health = 3;
+                break;
+        }
+
     }
 
     public void setHealth(int health) {
@@ -31,6 +47,7 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
     public int getHealth() {
         return health;
     }
+    public int getAttackPower() {return attackPower;}
 
     public EnemyType getType() {
         return getType();
