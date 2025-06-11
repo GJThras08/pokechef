@@ -166,6 +166,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
             TitleScreenView titleScreen = new TitleScreenView(pc, model, stage, view);
             model.addView(titleScreen);
             view.setScreen(titleScreen);
+            model.setLevel(1);
             Platform.runLater(() -> stage.getScene().setRoot(titleScreen.render()));
         }
         return root;
