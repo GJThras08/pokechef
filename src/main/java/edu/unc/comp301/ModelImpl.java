@@ -139,6 +139,7 @@ public class ModelImpl implements Model{
             updateViews();
 
         }
+
         if (level == 2) {
             board = new BoardImpl(width, height);
             requiredScore = 3;
