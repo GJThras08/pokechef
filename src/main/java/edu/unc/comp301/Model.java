@@ -37,6 +37,8 @@ public interface Model extends Subject {
 
   BoardImpl getBoard();
 
+  void setLevel(int level);
+
   enum STATUS {
     END_GAME,
     IN_PROGRESS,

@@ -28,8 +28,8 @@ public class ModelImpl implements Model{
     private int highScore;
     private int level;
     private STATUS status;
-    private MyPlayerGio player;
-    int playerHealth = 10;
+    private MyPlayerGio player = new MyPlayerGio();
+    //int playerHealth = 10;
     private int totalScore;
 
     public ModelImpl(int width, int height) {
@@ -75,6 +75,11 @@ public class ModelImpl implements Model{
     }
 
     @Override
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    @Override
     public Piece get(Posn p) {
         return board.get(p);
     }
@@ -91,13 +96,20 @@ public class ModelImpl implements Model{
 
     @Override
     public void startGame() {
+        if (status == GAME_OVER) {
+            level = 1;
+            curScore = 0;
+            totalScore = 0;
+            //playerHealth = 10;
+        }
         status = IN_PROGRESS;
         curScore = 0;
-
+        int currentHealth = 10;
         if (level == 1) {
-            player = board.getPlayer();
             requiredScore = 2;
+            this.totalScore = 0;
 
+            curScore = 0;
             int lvl1_health = 1;
             int lvl1_attackPower = 1;
 
@@ -120,7 +132,8 @@ public class ModelImpl implements Model{
             obstacles.add(tree2);
 
             board.init(enemies, obstacles);
-            board.getPlayer().setHealth(playerHealth);
+            player = board.getPlayer();
+            board.getPlayer().setHealth(currentHealth);
 
             // should call updateViews() but i'm confused
             updateViews();
@@ -128,7 +141,6 @@ public class ModelImpl implements Model{
         }
         if (level == 2) {
             board = new BoardImpl(width, height);
-            player = board.getPlayer();
             requiredScore = 3;
 
             int lvl2_health = 2;
@@ -160,13 +172,15 @@ public class ModelImpl implements Model{
             obstacles.add(rock2);
 
             board.init(enemies, obstacles);
-            board.getPlayer().setHealth(playerHealth);
+            currentHealth = player.getHealth();
+            player = board.getPlayer();
+
+            board.getPlayer().setHealth(currentHealth);
 
             updateViews();
         }
         if (level == 3) {
             board = new BoardImpl(width, height);
-            player = board.getPlayer();
             requiredScore = 4;
 
             int lvl3_health = 3;
@@ -202,7 +216,10 @@ public class ModelImpl implements Model{
             obstacles.add(fireRock2);
 
             board.init(enemies, obstacles);
-            board.getPlayer().setHealth(playerHealth);
+            currentHealth = player.getHealth();
+            player = board.getPlayer();
+
+            board.getPlayer().setHealth(currentHealth);
 
             updateViews();
         }
@@ -233,7 +250,6 @@ public class ModelImpl implements Model{
         System.out.println("    collision: " + event.getResults());
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
-            playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
@@ -256,7 +272,6 @@ public class ModelImpl implements Model{
         System.out.println("    collision: " + event.getResults());
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
-            playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
@@ -278,7 +293,6 @@ public class ModelImpl implements Model{
         player = board.getPlayer();
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
-            playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
@@ -300,7 +314,6 @@ public class ModelImpl implements Model{
         player = board.getPlayer();
         if (event.getResults() == ATTACKED) {
             player.setHealth(player.getHealth() -1);
-            playerHealth --;
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;

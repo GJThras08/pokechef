@@ -70,6 +70,9 @@ public class TitleScreenView implements FXComponent, Observer {
                 GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
                 model.addView(gameView);
                 view.setScreen(gameView);
+
+                Parent gameRoot = gameView.render();
+                Platform.runLater(() -> stage.getScene().setRoot(gameRoot));
               });
           popup.getChildren().addAll(instructions, continueButton);
           overlay.getChildren().add(popup);
@@ -77,11 +80,6 @@ public class TitleScreenView implements FXComponent, Observer {
         });
 
         vbox.getChildren().add(startGame);
-
-        Label currentScoreLabel = new Label("Current Score: " + model.getCurScore());
-        currentScoreLabel.getStyleClass().add("score-text");
-        vbox.getChildren().add(currentScoreLabel);
-
 
         Label names = new Label("By Zara and Gio");
         names.getStyleClass().add("name-text");
