@@ -92,7 +92,7 @@
     -fx-font-family: 'Press Start 2P';
     -fx-font-size: 12px;
     -fx-text-fill: white;
-    -fx-background-color: #008000; /* dark green */
+    -fx-background-color: #008000;
     -fx-padding: 8 16 8 16;
     -fx-background-radius: 0;
     -fx-border-radius: 0;
@@ -117,7 +117,7 @@
 .level-finished-title {
     -fx-font-family: 'Press Start 2P';
     -fx-font-size: 18px;
-    -fx-text-fill: #800020; /* deep red */
+    -fx-text-fill: #800020;
     -fx-text-alignment: center;
     -fx-wrap-text: true;
 }
