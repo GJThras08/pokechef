@@ -97,8 +97,8 @@ public class GameViewLevel1 implements FXComponent, Observer{
         // add the one that matches current level
         switch (level) {
             case 1 -> root.getStyleClass().add("game-view1");
-            case 2 -> root.getStyleClass().add("game-view2");
-            case 3 -> root.getStyleClass().add("game-view3");
+            case 3 -> root.getStyleClass().add("game-view2");
+            case 5 -> root.getStyleClass().add("game-view3");
             default -> {}
         }
     }
@@ -188,6 +188,14 @@ public class GameViewLevel1 implements FXComponent, Observer{
                 Parent gameOverRoot = gameOverView.render();
                 stage.getScene().setRoot(gameOverRoot);
                 gameOverRoot.requestFocus();
+                return;
+            }
+            if (model.getStatus() == Model.STATUS.LEVEL_FINISHED) {
+                LevelFinishedView levelFinishedView = new LevelFinishedView(pc, model, stage, new View(pc, model, stage));
+                model.addView(levelFinishedView);
+                Parent levelFinishedRoot = levelFinishedView.render();
+                stage.getScene().setRoot(levelFinishedRoot);
+                levelFinishedRoot.requestFocus();
                 return;
             }
             refreshScoreboard();
