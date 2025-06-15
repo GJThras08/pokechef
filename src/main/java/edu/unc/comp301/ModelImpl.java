@@ -409,7 +409,7 @@ public class ModelImpl implements Model{
             int attackPower = target.getAttackPower();
             player.setHealth(player.getHealth() - attackPower);
             player = board.getPlayer();
-            player.setHealth(player.getHealth() -1);
+
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
