@@ -107,7 +107,7 @@ public class ModelImpl implements Model{
         int currentHealth = 10;
 
         if (level == 1) {
-            requiredScore = 2;
+            requiredScore = 4;
             this.totalScore = 0;
 
             curScore = 0;
@@ -115,22 +115,22 @@ public class ModelImpl implements Model{
             int lvl1_attackPower = 1;
 
             EnemyType lettuce_type = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(lettuce_type, 1);
-
             EnemyType tomato_type = EnemyType.TOMATO;
-            MyEnemy evilTomato = new MyEnemy(tomato_type, 1);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
-            enemies.add(evilLettuce);
-            enemies.add(evilTomato);
+            enemies.add(new MyEnemy(lettuce_type, lvl1_health));
+            enemies.add(new MyEnemy(lettuce_type, lvl1_health));
+            enemies.add(new MyEnemy(tomato_type, lvl1_health));
+            enemies.add(new MyEnemy(tomato_type, lvl1_health));
 
             ObstacleType tree = ObstacleType.TREE;
-            MyObstacle tree1 = new MyObstacle(tree);
-            MyObstacle tree2 = new MyObstacle(tree);
 
             ArrayList<MyObstacle> obstacles = new ArrayList<>();
-            obstacles.add(tree1);
-            obstacles.add(tree2);
+            obstacles.add(new MyObstacle(tree));
+            obstacles.add(new MyObstacle(tree));
+            obstacles.add(new MyObstacle(tree));
+            obstacles.add(new MyObstacle(tree));
+            obstacles.add(new MyObstacle(tree));
 
             ArrayList<HealthBuff> healthBuffs = new ArrayList<HealthBuff>();
             for (int i = 0; i < 3; i++) {
