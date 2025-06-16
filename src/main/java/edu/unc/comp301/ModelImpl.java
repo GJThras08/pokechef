@@ -152,7 +152,6 @@ public class ModelImpl implements Model{
             board.init(enemies, obstacles, healthBuffs, player);
             board.getPlayer().setHealth(currentHealth);
 
-            // should call updateViews() but i'm confused
             updateViews();
 
         }
@@ -162,13 +161,13 @@ public class ModelImpl implements Model{
             requiredScore = 4;
 
             EnemyType beef = EnemyType.BEEF;
-            MyEnemy evilBeef = new MyEnemy(beef, 1);
+            MyEnemy evilBeef = new MyEnemy(beef, 2);
 
             EnemyType buns = EnemyType.BUNS;
-            MyEnemy evilBuns = new MyEnemy(buns, 1);
+            MyEnemy evilBuns = new MyEnemy(buns, 2);
 
             EnemyType lettuce = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(lettuce, 1);
+            MyEnemy evilLettuce = new MyEnemy(lettuce, 2);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             EnemyType tomato_type = EnemyType.TOMATO;
@@ -281,6 +280,10 @@ public class ModelImpl implements Model{
         }
     }
     public void finishedLevel() {
+        if (player.getHealth() == 0) {
+            status = GAME_OVER;
+            return;
+        }
         if (level == 2) {
             status = LEVEL_FINISHED;
             level++;
