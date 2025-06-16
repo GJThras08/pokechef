@@ -24,7 +24,7 @@ public class ModelImpl implements Model{
     private int highScore;
     private int level;
     private STATUS status;
-    private MyPlayerGio player = new MyPlayerGio();
+    private MyPlayer player;
     //int playerHealth = 10;
     private int totalScore;
 
@@ -90,6 +90,15 @@ public class ModelImpl implements Model{
         return (BoardImpl) board;
     }
 
+    public MyPlayer getPlayer() {
+        return player;
+    }
+
+    @Override
+    public void setPlayer(MyPlayer p) {
+        this.player = p;
+    }
+
 
     @Override
     public void startGame() {
@@ -135,8 +144,7 @@ public class ModelImpl implements Model{
                 healthBuffs.add(healthPot);
             }
 
-            board.init(enemies, obstacles, healthBuffs);
-            player = board.getPlayer();
+            board.init(enemies, obstacles, healthBuffs, player);
             board.getPlayer().setHealth(currentHealth);
 
             // should call updateViews() but i'm confused
@@ -179,7 +187,7 @@ public class ModelImpl implements Model{
                 healthBuffs.add(healthPot);
             }
 
-            board.init(enemies, obstacles, healthBuffs);
+            board.init(enemies, obstacles, healthBuffs, player);
             currentHealth = player.getHealth();
             player = board.getPlayer();
 
@@ -226,7 +234,7 @@ public class ModelImpl implements Model{
                 healthBuffs.add(healthPot);
             }
 
-            board.init(enemies, obstacles, healthBuffs);
+            board.init(enemies, obstacles, healthBuffs, player);
             currentHealth = player.getHealth();
             player = board.getPlayer();
 

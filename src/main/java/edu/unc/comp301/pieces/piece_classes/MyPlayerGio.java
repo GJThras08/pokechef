@@ -6,32 +6,12 @@ import edu.unc.comp301.pieces.MovablePiece;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.requirements.*;
 
-public class MyPlayerGio extends APiece implements Player, MovablePiece {
-    private int health = 10;
+public class MyPlayerGio extends MyPlayer {
     public MyPlayerGio() {
         super("Gio", "gio.png");
         this.setPosn(null);
     }
 
-    public int getHealth() {
-        return health;
-    }
-    public void setHealth(int health) {
-        this.health = health;
-    }
-    public CollisionEvent collide(Piece other) {
-        if (other == null) {
-            return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
-        } else if (other instanceof Enemy) {
-            return new CollisionEvent(0, CollisionEvent.Result.GAME_OVER, null);
-        } else if (other instanceof Treasure) {
-            return new CollisionEvent(1, CollisionEvent.Result.CONTINUE, null);
-        } else if (other instanceof Buff) {
-            return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
-        } else if (other instanceof Exit) {
-            return new CollisionEvent(0, CollisionEvent.Result.NEXT_LEVEL, null);
-        }
-        return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
-    }
+
 
 }

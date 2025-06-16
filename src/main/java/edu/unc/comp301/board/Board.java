@@ -3,10 +3,7 @@ package edu.unc.comp301.board;
 
 import edu.unc.comp301.pieces.CollisionEvent;
 import edu.unc.comp301.pieces.Piece;
-import edu.unc.comp301.pieces.piece_classes.HealthBuff;
-import edu.unc.comp301.pieces.piece_classes.MyEnemy;
-import edu.unc.comp301.pieces.piece_classes.MyObstacle;
-import edu.unc.comp301.pieces.piece_classes.MyPlayerGio;
+import edu.unc.comp301.pieces.piece_classes.*;
 import edu.unc.comp301.pieces.requirements.Player;
 
 import java.lang.reflect.Array;
@@ -15,7 +12,7 @@ import java.util.ArrayList;
 /** Defines the public operations on the game board. */
 public interface Board {
 
-  void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> treasures, ArrayList<HealthBuff> healthBuffs);
+  void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> treasures, ArrayList<HealthBuff> healthBuffs, MyPlayer player);
 
   int getWidth();
 
@@ -27,5 +24,5 @@ public interface Board {
 
   CollisionEvent moveEnemies();
 
-  MyPlayerGio getPlayer();
+  MyPlayer getPlayer();
 }

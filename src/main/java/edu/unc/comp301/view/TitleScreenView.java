@@ -3,13 +3,16 @@ package edu.unc.comp301.view;
 import edu.unc.comp301.Model;
 import edu.unc.comp301.Observer;
 import edu.unc.comp301.controller.Controller;
+import edu.unc.comp301.pieces.piece_classes.MyPlayerGio;
+import edu.unc.comp301.pieces.piece_classes.MyPlayerZara;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
 public class TitleScreenView implements FXComponent, Observer {
@@ -24,12 +27,15 @@ public class TitleScreenView implements FXComponent, Observer {
         this.stage = stage;
         this.view = view;
     }
+
     public View getView() {
         return view;
     }
+
     public void setView(View view) {
         this.view = view;
     }
+
     @Override
     public Parent render() {
         StackPane pane = new StackPane();
@@ -38,6 +44,7 @@ public class TitleScreenView implements FXComponent, Observer {
         vbox.setAlignment(Pos.CENTER);
         pane.getChildren().add(vbox);
         pane.getStyleClass().add("title-background");
+
         Label title = new Label("PokeChef");
         title.getStyleClass().add("title-text");
         vbox.getChildren().add(title);
@@ -45,40 +52,88 @@ public class TitleScreenView implements FXComponent, Observer {
 
         Button startGame = new Button("Start Game");
         startGame.getStyleClass().add("start-game");
-    startGame.setOnAction(
-        evt -> {
-          StackPane overlay = new StackPane();
-          overlay.getStyleClass().add("overlay");
-          VBox popup = new VBox();
-          popup.getStyleClass().add("popup");
-          popup.setAlignment(Pos.CENTER);
+        startGame.setOnAction(evt -> {
+            StackPane overlay = new StackPane();
+            overlay.getStyleClass().add("overlay");
 
-          Label instructions = new Label();
-          instructions.getStyleClass().add("instructions");
-          instructions.setText(
-              "As the village’s most promising young chef, you’ve been entrusted with a vital mission: prepare a legendary feast for the annual Harvest Festival—a tradition that unites the entire community.\n\n"
-                  + "But this isn’t just any meal. You must craft a three-course masterpiece: a mouthwatering appetizer, a hearty entrée, and a show-stopping dessert. Each dish must blend flavor, creativity, and a hint of magic to wow the villagers.\n\n"
-                  + "To gather rare ingredients, venture beyond the kitchen and into the wild. Use the arrow keys to explore forests, fields, and dungeons—and run into enemies to battle them. Defeat these wild creatures to collect key ingredients, but beware—they’ll fight back. \n");
-          instructions.setWrapText(true);
-          instructions.setLineSpacing(8);
+            VBox popup = new VBox(15);
+            popup.getStyleClass().add("popup");
+            popup.setAlignment(Pos.CENTER);
 
-          Button continueButton = new Button("Continue");
-          continueButton.getStyleClass().add("continue-button");
-          continueButton.setOnAction(
-              e -> {
-                  model.removeAllViews();
-                pc.startGame(); // actually start the game logic
-                GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
+            Label instructions = new Label(
+                    "As the village’s most promising young chef, you’ve been entrusted with a vital mission: prepare a legendary feast for the annual Harvest Festival—a tradition that unites the entire community.\n\n"
+                            + "But this isn’t just any meal. You must craft a three-course masterpiece: a mouthwatering appetizer, a hearty entrée, and a show-stopping dessert. Each dish must blend flavor, creativity, and a hint of magic to wow the villagers.\n\n"
+                            + "To gather rare ingredients, venture beyond the kitchen and into the wild. Use the arrow keys to explore forests, fields, and dungeons—and run into enemies to battle them. Defeat these wild creatures to collect key ingredients, but beware—they’ll fight back.\n"
+            );
+            instructions.getStyleClass().add("instructions");
+            instructions.setWrapText(true);
+            instructions.setLineSpacing(8);
 
-                model.addView(gameView);
-                view.setScreen(gameView);
+            Button continueButton = new Button("Continue");
+            continueButton.getStyleClass().add("continue-button");
 
-                Parent gameRoot = gameView.render();
-                Platform.runLater(() -> stage.getScene().setRoot(gameRoot));
-              });
-          popup.getChildren().addAll(instructions, continueButton);
-          overlay.getChildren().add(popup);
-          pane.getChildren().add(overlay);
+            popup.getChildren().addAll(instructions, continueButton);
+            overlay.getChildren().add(popup);
+            pane.getChildren().add(overlay);
+
+            continueButton.setOnAction(e -> {
+                model.removeAllViews();
+                StackPane playerSelectionOverlay = new StackPane();
+                playerSelectionOverlay.getStyleClass().add("overlay");
+
+                VBox playerSelection = new VBox();
+                playerSelection.getStyleClass().add("popup");
+                playerSelectionOverlay.getChildren().add(playerSelection);
+                playerSelection.setAlignment(Pos.TOP_CENTER);
+                Label chooseYourPlayer = new Label("Choose Your Player");
+                chooseYourPlayer.getStyleClass().add("score-text");
+                playerSelection.getChildren().add(chooseYourPlayer);
+
+                Region spacer = new Region();
+                VBox.setVgrow(spacer, Priority.ALWAYS);
+                playerSelection.getChildren().add(spacer);
+
+                HBox playerButtons = new HBox(20);
+                playerButtons.setAlignment(Pos.CENTER);
+
+                ImageView gioImageView = new ImageView(new Image("Gio.png"));
+                Button gioButton = new Button();
+                gioButton.setGraphic(gioImageView);
+                gioButton.setPrefSize(1000, 1000);
+                playerButtons.getChildren().add(gioButton);
+
+                ImageView zaraImageView = new ImageView(new Image("Zara.png"));
+                Button zaraButton = new Button();
+                zaraButton.setGraphic(zaraImageView);
+                zaraButton.setPrefSize(1000, 1000);
+                playerButtons.getChildren().add(zaraButton);
+
+                playerSelection.getChildren().add(playerButtons);
+
+                gioButton.setOnAction(playerE -> {
+                    model.removeAllViews();
+                    model.setPlayer(new MyPlayerGio());
+                    pc.startGame();
+                    GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
+                    model.addView(gameView);
+                    view.setScreen(gameView);
+                    Parent gameRoot = gameView.render();
+                    Platform.runLater(() -> stage.getScene().setRoot(gameRoot));
+                });
+
+                zaraButton.setOnAction(playerE -> {
+                    model.removeAllViews();
+                    model.setPlayer(new MyPlayerZara());
+                    pc.startGame();
+                    GameViewLevel1 gameView = new GameViewLevel1(pc, model, stage);
+                    model.addView(gameView);
+                    view.setScreen(gameView);
+                    Parent gameRoot = gameView.render();
+                    Platform.runLater(() -> stage.getScene().setRoot(gameRoot));
+                });
+
+                Platform.runLater(() -> stage.getScene().setRoot(playerSelectionOverlay));
+            });
         });
 
         vbox.getChildren().add(startGame);
@@ -86,6 +141,7 @@ public class TitleScreenView implements FXComponent, Observer {
         Label names = new Label("By Zara and Gio");
         names.getStyleClass().add("name-text");
         vbox.getChildren().add(names);
+
         return pane;
     }
 

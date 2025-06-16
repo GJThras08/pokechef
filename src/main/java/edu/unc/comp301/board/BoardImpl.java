@@ -17,7 +17,7 @@ public class BoardImpl implements Board {
     private int height;
     private Piece[][] board;
     private Posn posn;
-    private MyPlayerGio player;
+    private MyPlayer player;
     private int playerRow, playerCol;     // ← track hero pos
 
     public BoardImpl(int width, int height) {
@@ -41,7 +41,7 @@ public class BoardImpl implements Board {
     public Piece get(Posn posn) {
         return board[posn.getRow()][posn.getCol()];
     }
-    public MyPlayerGio getPlayer() {
+    public MyPlayer getPlayer() {
         return this.player;
     }
     public Piece[][] getBoard() {
@@ -49,7 +49,7 @@ public class BoardImpl implements Board {
     }
 
     //Init
-    public void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> obstacles, ArrayList<HealthBuff> healthBuffs) {
+    public void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> obstacles, ArrayList<HealthBuff> healthBuffs, MyPlayer player) {
         for (int i = 0; i < this.height; i++) {
             for (int j = 0; j < this.width; j++) {
                 board[i][j] = null;
@@ -58,7 +58,7 @@ public class BoardImpl implements Board {
 
         //Required Pieces: Player, Enemy, Treasure, Obstacle
         //board[400][225] = player;
-        this.player = new MyPlayerGio();
+        this.player = player;
         Posn playerPos = new Posn(height / 2, width / 2);
         this.player.setPosn(playerPos);
         board[playerPos.getRow()][playerPos.getCol()] = this.player;
