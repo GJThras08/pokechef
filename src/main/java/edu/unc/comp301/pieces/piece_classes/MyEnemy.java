@@ -38,7 +38,6 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
                 health = 3;
                 break;
         }
-
     }
 
     public void setHealth(int health) {

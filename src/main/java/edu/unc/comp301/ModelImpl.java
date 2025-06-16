@@ -380,7 +380,8 @@ public class ModelImpl implements Model{
         if (event.getResults() == ATTACKED) {
             MyEnemy target = (MyEnemy)event.getPiece();
             int attackPower = target.getAttackPower();
-            player.setHealth(player.getHealth() - attackPower);            MyEnemy enemy = (MyEnemy) event.getPiece();
+            player.setHealth(player.getHealth() - attackPower);
+            MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
             isLost();
