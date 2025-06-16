@@ -97,6 +97,8 @@ public class TitleScreenView implements FXComponent, Observer {
                 playerButtons.setAlignment(Pos.CENTER);
 
                 ImageView gioImageView = new ImageView(new Image("Gio.png"));
+                gioImageView.setFitHeight(100);
+                gioImageView.setFitWidth(100);
                 Button gioButton = new Button();
                 gioButton.setGraphic(gioImageView);
                 gioButton.setPrefSize(1000, 1000);
