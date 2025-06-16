@@ -95,17 +95,20 @@ public class TitleScreenView implements FXComponent, Observer {
 
                 HBox playerButtons = new HBox(20);
                 playerButtons.setAlignment(Pos.CENTER);
+                playerButtons.getStyleClass().add("player-buttons");
 
                 ImageView gioImageView = new ImageView(new Image("Gio.png"));
                 gioImageView.setFitHeight(100);
                 gioImageView.setFitWidth(100);
                 Button gioButton = new Button();
+                gioButton.getStyleClass().add("player-button");
                 gioButton.setGraphic(gioImageView);
                 gioButton.setPrefSize(1000, 1000);
                 playerButtons.getChildren().add(gioButton);
 
                 ImageView zaraImageView = new ImageView(new Image("Zara.png"));
                 Button zaraButton = new Button();
+                zaraButton.getStyleClass().add("player-button");
                 zaraButton.setGraphic(zaraImageView);
                 zaraButton.setPrefSize(1000, 1000);
                 playerButtons.getChildren().add(zaraButton);
