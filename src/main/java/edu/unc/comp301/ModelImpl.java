@@ -203,16 +203,16 @@ public class ModelImpl implements Model{
             requiredScore = 4;
 
             EnemyType cinnamon = EnemyType.CINNAMON;
-            MyEnemy evilCinnamon = new MyEnemy(cinnamon, 1);
+            MyEnemy evilCinnamon = new MyEnemy(cinnamon, 3);
 
             EnemyType flour = EnemyType.FLOUR;
-            MyEnemy evilFlour = new MyEnemy(flour, 1);
+            MyEnemy evilFlour = new MyEnemy(flour, 3);
 
             EnemyType egg = EnemyType.EGG;
-            MyEnemy evilEgg = new MyEnemy(egg, 1);
+            MyEnemy evilEgg = new MyEnemy(egg, 3);
 
             EnemyType sugar = EnemyType.SUGAR;
-            MyEnemy evilSugar = new MyEnemy(sugar, 1);
+            MyEnemy evilSugar = new MyEnemy(sugar, 3);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
             enemies.add(evilCinnamon);
