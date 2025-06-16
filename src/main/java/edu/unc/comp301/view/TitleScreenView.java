@@ -86,7 +86,7 @@ public class TitleScreenView implements FXComponent, Observer {
                 playerSelectionOverlay.getChildren().add(playerSelection);
                 playerSelection.setAlignment(Pos.TOP_CENTER);
                 Label chooseYourPlayer = new Label("Choose Your Player");
-                chooseYourPlayer.getStyleClass().add("score-text");
+                chooseYourPlayer.getStyleClass().add("choose-your-player");
                 playerSelection.getChildren().add(chooseYourPlayer);
 
                 Region spacer = new Region();

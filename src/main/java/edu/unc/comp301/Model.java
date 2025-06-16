@@ -5,7 +5,6 @@ import edu.unc.comp301.board.BoardImpl;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.piece_classes.MyPlayer;
-import edu.unc.comp301.pieces.piece_classes.MyPlayerZara;
 
 public interface Model extends Subject {
   int getWidth();
@@ -44,6 +43,8 @@ public interface Model extends Subject {
   void removeAllViews();
 
   void setPlayer(MyPlayer player);
+
+  void setStatus(STATUS status);
 
   enum STATUS {
     END_GAME,
