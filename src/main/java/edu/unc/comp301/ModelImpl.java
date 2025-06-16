@@ -6,6 +6,7 @@ import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.pieces.CollisionEvent;
 import edu.unc.comp301.pieces.Piece;
 import edu.unc.comp301.pieces.piece_classes.*;
+import edu.unc.comp301.pieces.requirements.Obstacle;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -135,6 +136,7 @@ public class ModelImpl implements Model{
             ObstacleType tree = ObstacleType.TREE;
 
             ArrayList<MyObstacle> obstacles = new ArrayList<>();
+
             obstacles.add(new MyObstacle(tree));
             obstacles.add(new MyObstacle(tree));
             obstacles.add(new MyObstacle(tree));
@@ -157,7 +159,7 @@ public class ModelImpl implements Model{
 
         if (level == 3) {
             board = new BoardImpl(width, height);
-            requiredScore = 3;
+            requiredScore = 4;
 
             EnemyType beef = EnemyType.BEEF;
             MyEnemy evilBeef = new MyEnemy(beef, 1);
@@ -177,14 +179,16 @@ public class ModelImpl implements Model{
 
             ObstacleType snowyTree = ObstacleType.SNOWY_TREE;
             ObstacleType rock = ObstacleType.ROCK;
-            MyObstacle tree1 = new MyObstacle(snowyTree);
-            MyObstacle rock1 = new MyObstacle(rock);
-            MyObstacle rock2 = new MyObstacle(rock);
 
             ArrayList<MyObstacle> obstacles = new ArrayList<>();
-            obstacles.add(tree1);
-            obstacles.add(rock1);
-            obstacles.add(rock2);
+
+            for (int i = 0; i < 3; i++) {
+                obstacles.add(new MyObstacle(snowyTree));
+            }
+
+            for (int i = 0; i < 3; i++) {
+                obstacles.add(new MyObstacle(rock));
+            }
 
             ArrayList<HealthBuff> healthBuffs = new ArrayList<HealthBuff>();
             for (int i = 0; i < 4; i++) {
@@ -224,14 +228,13 @@ public class ModelImpl implements Model{
 
             ObstacleType firePit = ObstacleType.FIRE_PIT;
             ObstacleType fireRock = ObstacleType.FIRE_ROCK;
-            MyObstacle firePit1 = new MyObstacle(firePit);
-            MyObstacle fireRock1 = new MyObstacle(fireRock);
-            MyObstacle fireRock2 = new MyObstacle(fireRock);
 
             ArrayList<MyObstacle> obstacles = new ArrayList<>();
-            obstacles.add(firePit1);
-            obstacles.add(fireRock1);
-            obstacles.add(fireRock2);
+
+            for (int i = 0; i < 3; i++) {
+                obstacles.add(new MyObstacle(firePit));
+                obstacles.add(new MyObstacle(fireRock));
+            }
 
             ArrayList<HealthBuff> healthBuffs = new ArrayList<HealthBuff>();
             for (int i = 0; i < 5; i++) {
