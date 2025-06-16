@@ -160,18 +160,20 @@ public class ModelImpl implements Model{
             requiredScore = 3;
 
             EnemyType beef = EnemyType.BEEF;
-            MyEnemy evilBeef = new MyEnemy(beef, 2);
+            MyEnemy evilBeef = new MyEnemy(beef, 1);
 
             EnemyType buns = EnemyType.BUNS;
-            MyEnemy evilBuns = new MyEnemy(buns, 2);
+            MyEnemy evilBuns = new MyEnemy(buns, 1);
 
             EnemyType lettuce = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(lettuce, 2);
+            MyEnemy evilLettuce = new MyEnemy(lettuce, 1);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
+            EnemyType tomato_type = EnemyType.TOMATO;
             enemies.add(evilLettuce);
             enemies.add(evilBeef);
             enemies.add(evilBuns);
+            enemies.add(new MyEnemy(tomato_type, 2));
 
             ObstacleType snowyTree = ObstacleType.SNOWY_TREE;
             ObstacleType rock = ObstacleType.ROCK;
