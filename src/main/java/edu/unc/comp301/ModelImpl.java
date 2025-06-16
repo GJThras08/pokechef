@@ -10,8 +10,8 @@ import edu.unc.comp301.pieces.piece_classes.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static edu.unc.comp301.Model.STATUS.*;
 import static edu.unc.comp301.Model.STATUS.GAME_OVER;
-import static edu.unc.comp301.Model.STATUS.IN_PROGRESS;
 import static edu.unc.comp301.pieces.CollisionEvent.Result.*;
 
 public class ModelImpl implements Model{
@@ -84,6 +84,9 @@ public class ModelImpl implements Model{
     public STATUS getStatus() {
         return status;
     }
+    public void setStatus(STATUS status) {
+        this.status = status;
+    }
 
     @Override
     public BoardImpl getBoard() {
@@ -113,7 +116,7 @@ public class ModelImpl implements Model{
         int currentHealth = 10;
 
         if (level == 1) {
-            requiredScore = 2;
+            requiredScore = 4;
             this.totalScore = 0;
 
             curScore = 0;
@@ -121,22 +124,22 @@ public class ModelImpl implements Model{
             int lvl1_attackPower = 1;
 
             EnemyType lettuce_type = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(lettuce_type, 1);
-
             EnemyType tomato_type = EnemyType.TOMATO;
-            MyEnemy evilTomato = new MyEnemy(tomato_type, 1);
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
-            enemies.add(evilLettuce);
-            enemies.add(evilTomato);
+            enemies.add(new MyEnemy(lettuce_type, lvl1_health));
+            enemies.add(new MyEnemy(lettuce_type, lvl1_health));
+            enemies.add(new MyEnemy(tomato_type, lvl1_health));
+            enemies.add(new MyEnemy(tomato_type, lvl1_health));
 
             ObstacleType tree = ObstacleType.TREE;
-            MyObstacle tree1 = new MyObstacle(tree);
-            MyObstacle tree2 = new MyObstacle(tree);
 
             ArrayList<MyObstacle> obstacles = new ArrayList<>();
-            obstacles.add(tree1);
-            obstacles.add(tree2);
+            obstacles.add(new MyObstacle(tree));
+            obstacles.add(new MyObstacle(tree));
+            obstacles.add(new MyObstacle(tree));
+            obstacles.add(new MyObstacle(tree));
+            obstacles.add(new MyObstacle(tree));
 
             ArrayList<HealthBuff> healthBuffs = new ArrayList<HealthBuff>();
             for (int i = 0; i < 3; i++) {
@@ -152,7 +155,7 @@ public class ModelImpl implements Model{
 
         }
 
-        if (level == 2) {
+        if (level == 3) {
             board = new BoardImpl(width, height);
             requiredScore = 3;
 
@@ -195,7 +198,7 @@ public class ModelImpl implements Model{
 
             updateViews();
         }
-        if (level == 3) {
+        if (level == 5) {
             board = new BoardImpl(width, height);
             requiredScore = 4;
 
@@ -251,7 +254,7 @@ public class ModelImpl implements Model{
     }
 
     public void isWon() {
-        if (level == 3 && curScore == requiredScore) {
+        if (level == 5 && curScore == requiredScore) {
             endGame();
             updateViews();
         }
@@ -272,6 +275,20 @@ public class ModelImpl implements Model{
             isWon();
         }
     }
+    public void finishedLevel() {
+        if (level == 2) {
+            status = LEVEL_FINISHED;
+            level++;
+        } else if (level == 4) {
+            status = LEVEL_FINISHED;
+            level++;
+        } else if (level == 6) {
+            status = LEVEL_FINISHED;
+            level++;
+            System.out.println(this.getLevel());
+        }
+    }
+
 
     @Override
     public void moveUp() {
@@ -290,25 +307,28 @@ public class ModelImpl implements Model{
             totalScore++;
             isLost();
             isWon();
+            finishedLevel();
         }
         handleEnemyEvent(board.moveEnemies());
         checkHealth();
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            if (level == 3) {
+            if (level == 7) {
                 isWon();
                 updateViews();
             } else {
                 level++;
-                startGame();
+                if (level == 2 || level == 4 || level == 6) {
+                   finishedLevel();
+                } else {
+                    startGame();
+                }
             }
         }
         updateViews();
     }
-    public void checkFinishedLevel() {
-        if (level == 1.5) {}
-    }
+
     @Override
     public void moveDown() {
         CollisionEvent event = board.moveHero(1, 0);
@@ -325,18 +345,23 @@ public class ModelImpl implements Model{
             totalScore++;
             isLost();
             isWon();
+            finishedLevel();
         }
         handleEnemyEvent(board.moveEnemies());
         checkHealth();
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            if (level == 3) {
+            if (level == 6) {
                 isWon();
                 updateViews();
             } else {
                 level++;
-                startGame();
+                if (level == 2 || level == 4 || level == 6) {
+                    finishedLevel();
+                } else {
+                    startGame();
+                }
             }
         }
         updateViews();
@@ -358,18 +383,23 @@ public class ModelImpl implements Model{
             totalScore++;
             isLost();
             isWon();
+            finishedLevel();
         }
         handleEnemyEvent(board.moveEnemies());
         checkHealth();
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            if (level == 3) {
+            if (level == 6) {
                 isWon();
                 updateViews();
             } else {
                 level++;
-                startGame();
+                if (level == 2 || level == 4 || level == 6) {
+                    finishedLevel();
+                } else {
+                    startGame();
+                }
             }
         }
         updateViews();
@@ -387,24 +417,29 @@ public class ModelImpl implements Model{
             int attackPower = target.getAttackPower();
             player.setHealth(player.getHealth() - attackPower);
             player = board.getPlayer();
-            player.setHealth(player.getHealth() -1);
+
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
             isLost();
             isWon();
+            finishedLevel();
         }
         handleEnemyEvent(board.moveEnemies());
         checkHealth();
 
         curScore += event.getPoints();
         if (curScore == requiredScore) {
-            if (level == 3) {
+            if (level == 6) {
                 isWon();
                 updateViews();
             } else {
                 level++;
-                startGame();
+                if (level == 2 || level == 4 || level == 6) {
+                    finishedLevel();
+                } else {
+                    startGame();
+                }
             }
         }
         updateViews();

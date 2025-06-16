@@ -9,6 +9,7 @@ import edu.unc.comp301.pieces.requirements.Player;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -97,8 +98,8 @@ public class GameViewLevel1 implements FXComponent, Observer{
         // add the one that matches current level
         switch (level) {
             case 1 -> root.getStyleClass().add("game-view1");
-            case 2 -> root.getStyleClass().add("game-view2");
-            case 3 -> root.getStyleClass().add("game-view3");
+            case 3 -> root.getStyleClass().add("game-view2");
+            case 5 -> root.getStyleClass().add("game-view3");
             default -> {}
         }
     }
@@ -183,11 +184,47 @@ public class GameViewLevel1 implements FXComponent, Observer{
         System.out.println("View.update() fired");
         Platform.runLater(() -> {
             if (model.getStatus() == Model.STATUS.GAME_OVER) {
-                TitleScreenView gameOverView = new TitleScreenView(pc, model, stage, new View(pc, model, stage)); // or reuse existing View if you have one
-                model.addView(gameOverView);
-                Parent gameOverRoot = gameOverView.render();
-                stage.getScene().setRoot(gameOverRoot);
-                gameOverRoot.requestFocus();
+                StackPane overlay = new StackPane();
+                overlay.getStyleClass().add("overlay");
+
+                VBox vbox = new VBox(40);
+                vbox.setAlignment(Pos.CENTER);
+                vbox.getStyleClass().add("level-finished-box");
+
+                Label title = new Label("Game Over");
+                title.getStyleClass().add("level-finished-title");
+                Label msg = new Label("Your journey ends—for now.\n" +
+                        "The Harvest Feast remains incomplete, the village waiting, their hopes still hungry.\n" +
+                        "But even the finest chefs stumble. Will you rise again and reclaim your place at the table?");
+                msg.getStyleClass().add("instructions");
+                Button returnTitle = new Button("Return to Title Screen");
+                returnTitle.getStyleClass().add("continue-button");
+                returnTitle.setOnAction(
+                        e -> {
+                            TitleScreenView gameOverView =
+                                    new TitleScreenView(
+                                            pc,
+                                            model,
+                                            stage,
+                                            new View(pc, model, stage));
+                            model.addView(gameOverView);
+                            Parent gameOverRoot = gameOverView.render();
+                            stage.getScene().setRoot(gameOverRoot);
+                            gameOverRoot.requestFocus();
+                            return;
+                        });
+                vbox.getChildren().addAll(title, msg, returnTitle);
+                overlay.getChildren().add(vbox);
+
+                stage.getScene().setRoot(overlay);
+                overlay.requestFocus();
+            }
+            if (model.getStatus() == Model.STATUS.LEVEL_FINISHED) {
+                LevelFinishedView levelFinishedView = new LevelFinishedView(pc, model, stage, new View(pc, model, stage));
+                model.addView(levelFinishedView);
+                Parent levelFinishedRoot = levelFinishedView.render();
+                stage.getScene().setRoot(levelFinishedRoot);
+                levelFinishedRoot.requestFocus();
                 return;
             }
             refreshScoreboard();
