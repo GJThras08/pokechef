@@ -5,6 +5,9 @@ import edu.unc.comp301.Observer;
 import edu.unc.comp301.board.Posn;
 import edu.unc.comp301.controller.Controller;
 import edu.unc.comp301.pieces.Piece;
+import edu.unc.comp301.pieces.piece_classes.MyPlayerGio;
+import edu.unc.comp301.pieces.piece_classes.MyPlayerZara;
+import edu.unc.comp301.pieces.piece_classes.ShieldBuff;
 import edu.unc.comp301.pieces.requirements.Player;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -109,9 +112,24 @@ public class GameViewLevel1 implements FXComponent, Observer{
             for (int c = 0; c < cellViews[0].length; c++) {
                 Piece p = model.getBoard().get(new Posn(r, c));
                 ImageView iv = cellViews[r][c];
-                iv.setImage(p == null
-                        ? null
-                        : loadCached(p.getResourcePath()));
+                if (p == null) {
+                    iv.setImage(null);
+                } else if (p == model.getBoard().getPlayer()) {
+                    Player player = model.getBoard().getPlayer();
+                    if (player instanceof ShieldBuff) {
+                        if (model.getPlayerSelect() == 2) {
+                            iv.setImage(loadCached("zara_shield.png"));
+                        } else if (model.getPlayerSelect() == 1) {
+                            iv.setImage(loadCached("gioShield.png"));
+                        } else {
+                          iv.setImage(loadCached("gioShield.png"));
+                        }
+                    } else {
+                        iv.setImage(loadCached(p.getResourcePath()));
+                    }
+                } else {
+                    iv.setImage(loadCached(p.getResourcePath()));
+                }
             }
         }
     }
@@ -238,17 +256,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
             refreshBoard();
             applyLevelStyle(root, model.getLevel());
 
-            for (int r = 0; r < cellViews.length; r++) {
-                for (int c = 0; c < cellViews[0].length; c++) {
-                    Piece piece = model.getBoard().get(new Posn(r, c));
-                    ImageView iv = cellViews[r][c];
-                    if (piece == null) {
-                        iv.setImage(null);
-                    } else {
-                        iv.setImage(loadCached(piece.getResourcePath()));
-                    }
-                }
-            }
+
         });
     }
 
