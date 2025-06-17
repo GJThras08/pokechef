@@ -114,7 +114,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
                 ImageView iv = cellViews[r][c];
                 if (p == null) {
                     iv.setImage(null);
-                } else if (p == model.getBoard().getPlayer()) {
+                } else if (p.getPosn().equals(model.getBoard().getPlayer().getPosn())) {
                     Player player = model.getBoard().getPlayer();
                     if (player instanceof ShieldBuff) {
                         if (model.getPlayerSelect() == 2) {
