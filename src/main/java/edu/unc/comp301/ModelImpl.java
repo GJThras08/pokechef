@@ -114,6 +114,7 @@ public class ModelImpl implements Model{
         }
         status = IN_PROGRESS;
         curScore = 0;
+        highScore = 0;
         int currentHealth = 10;
 
         if (level == 1) {
@@ -244,10 +245,12 @@ public class ModelImpl implements Model{
 
     @Override
     public void endGame() {
+        highScore = totalScore;
         status = GAME_OVER;
     }
 
     public void isWon() {
+        highScore = 12;
         if (level == 5 && curScore == requiredScore) {
             endGame();
             updateViews();

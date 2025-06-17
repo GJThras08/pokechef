@@ -143,6 +143,11 @@ public class TitleScreenView implements FXComponent, Observer {
 
         vbox.getChildren().add(startGame);
 
+        int highScore = model.getHighScore();
+        Label highScoreLabel = new Label("High Score: " + highScore);
+        highScoreLabel.getStyleClass().add("name-text");
+        vbox.getChildren().add(highScoreLabel);
+
         Label names = new Label("By Zara and Gio");
         names.getStyleClass().add("name-text");
         vbox.getChildren().add(names);
