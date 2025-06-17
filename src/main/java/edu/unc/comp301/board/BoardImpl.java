@@ -8,6 +8,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -44,12 +45,18 @@ public class BoardImpl implements Board {
     public MyPlayer getPlayer() {
         return this.player;
     }
+
+    @Override
+    public void setPlayer(MyPlayer player) {
+        this.player = player;
+    }
+
     public Piece[][] getBoard() {
         return this.board;
     }
 
     //Init
-    public void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> obstacles, ArrayList<HealthBuff> healthBuffs, MyPlayer player) {
+    public void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> obstacles, ArrayList<HealthBuff> healthBuffs, ArrayList<ShieldPiece> shieldBuffs, MyPlayer player) {
         for (int i = 0; i < this.height; i++) {
             for (int j = 0; j < this.width; j++) {
                 board[i][j] = null;
@@ -74,6 +81,10 @@ public class BoardImpl implements Board {
         for (int i = 0; i < healthBuffs.size(); i++) {
             randomizePlacement(healthBuffs.get(i));
         }
+        for (int i = 0; i < shieldBuffs.size(); i++) {
+            randomizePlacement(shieldBuffs.get(i));
+        }
+
     }
 
     //Init Helper Class
@@ -142,6 +153,9 @@ public class BoardImpl implements Board {
 
         if (target instanceof HealthBuff) {
             return new CollisionEvent(0, CollisionEvent.Result.HEALED, target);
+        }
+        if (target instanceof ShieldPiece) {
+            return new CollisionEvent(0, CollisionEvent.Result.SHIELDED, target);
         }
 
         return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);

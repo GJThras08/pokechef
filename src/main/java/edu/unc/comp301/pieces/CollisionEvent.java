@@ -27,6 +27,7 @@ public class CollisionEvent {
     NEXT_LEVEL,
     NONE,
     ATTACKED,
-    HEALED;
+    HEALED,
+    SHIELDED;
   }
 }

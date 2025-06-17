@@ -12,7 +12,7 @@ import java.util.ArrayList;
 /** Defines the public operations on the game board. */
 public interface Board {
 
-  void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> treasures, ArrayList<HealthBuff> healthBuffs, MyPlayer player);
+  void init(ArrayList<MyEnemy> enemies, ArrayList<MyObstacle> treasures, ArrayList<HealthBuff> healthBuffs, ArrayList<ShieldPiece> shieldBuffs, MyPlayer player);
 
   int getWidth();
 
@@ -25,4 +25,6 @@ public interface Board {
   CollisionEvent moveEnemies();
 
   MyPlayer getPlayer();
+
+  void setPlayer(MyPlayer player);
 }

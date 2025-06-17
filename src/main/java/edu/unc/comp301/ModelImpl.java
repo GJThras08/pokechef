@@ -143,7 +143,10 @@ public class ModelImpl implements Model{
                 healthBuffs.add(healthPot);
             }
 
-            board.init(enemies, obstacles, healthBuffs, player);
+            ArrayList<ShieldPiece> shieldPieces = new ArrayList<>();
+            shieldPieces.add(new ShieldPiece());
+
+            board.init(enemies, obstacles, healthBuffs, shieldPieces, player);
             board.getPlayer().setHealth(currentHealth);
 
             updateViews();
@@ -183,8 +186,10 @@ public class ModelImpl implements Model{
                 HealthBuff healthPot = new HealthBuff();
                 healthBuffs.add(healthPot);
             }
+            ArrayList<ShieldPiece> shieldPieces = new ArrayList<>();
+            shieldPieces.add(new ShieldPiece());
 
-            board.init(enemies, obstacles, healthBuffs, player);
+            board.init(enemies, obstacles, healthBuffs, shieldPieces, player);
             currentHealth = player.getHealth();
             player = board.getPlayer();
 
@@ -223,8 +228,10 @@ public class ModelImpl implements Model{
                 HealthBuff healthPot = new HealthBuff();
                 healthBuffs.add(healthPot);
             }
+            ArrayList<ShieldPiece> shieldPieces = new ArrayList<>();
+            shieldPieces.add(new ShieldPiece());
 
-            board.init(enemies, obstacles, healthBuffs, player);
+            board.init(enemies, obstacles, healthBuffs, shieldPieces, player);
             currentHealth = player.getHealth();
             player = board.getPlayer();
 
@@ -291,16 +298,29 @@ public class ModelImpl implements Model{
         if (event.getResults() == HEALED) {
             player.setHealth(player.getHealth() +1);
         }
+        if (event.getResults() == CollisionEvent.Result.SHIELDED) {
+            if (!(player instanceof ShieldBuff)) {
+                player = new ShieldBuff(player);
+                board.setPlayer(player);
+                System.out.println("Shield activated!");
+            }
+        }
         if (event.getResults() == ATTACKED) {
             MyEnemy target = (MyEnemy)event.getPiece();
             int attackPower = target.getAttackPower();
-            player.setHealth(player.getHealth() - attackPower);
-            MyEnemy enemy = (MyEnemy) event.getPiece();
-            enemy.setHealth(enemy.getHealth() -1);
-            totalScore++;
-            if (!isLost()) {
-                finishedLevel();
+            if (player instanceof ShieldBuff shieldedPlayer && !shieldedPlayer.isUsed()) {
+                shieldedPlayer.markUsed();        // shield absorbs hit
+                player = shieldedPlayer.getUnwrapped();  // unwrap player to base
+                board.setPlayer(player);
+                System.out.println("Shield absorbed the hit!");
+            } else {
+                player.setHealth(player.getHealth() - attackPower);  // no shield: take damage
             }
+
+            // Enemy takes damage, level checks, etc.
+            target.setHealth(target.getHealth() - 1);
+            totalScore++;
+            if (!isLost()) finishedLevel();
             isWon();
         }
         handleEnemyEvent(board.moveEnemies());
@@ -331,15 +351,29 @@ public class ModelImpl implements Model{
         if (event.getResults() == HEALED) {
             player.setHealth(player.getHealth() +1);
         }
+        if (event.getResults() == CollisionEvent.Result.SHIELDED) {
+            if (!(player instanceof ShieldBuff)) {
+                player = new ShieldBuff(player);
+                board.setPlayer(player);
+                System.out.println("Shield activated!");
+            }
+        }
         if (event.getResults() == ATTACKED) {
             MyEnemy target = (MyEnemy)event.getPiece();
             int attackPower = target.getAttackPower();
-            player.setHealth(player.getHealth() - attackPower);            MyEnemy enemy = (MyEnemy) event.getPiece();
-            enemy.setHealth(enemy.getHealth() -1);
-            if (!isLost()) {
-                finishedLevel();
+            if (player instanceof ShieldBuff shieldedPlayer && !shieldedPlayer.isUsed()) {
+                shieldedPlayer.markUsed();        // shield absorbs hit
+                player = shieldedPlayer.getUnwrapped();  // unwrap player to base
+                board.setPlayer(player);
+                System.out.println("Shield absorbed the hit!");
+            } else {
+                player.setHealth(player.getHealth() - attackPower);  // no shield: take damage
             }
+
+            // Enemy takes damage, level checks, etc.
+            target.setHealth(target.getHealth() - 1);
             totalScore++;
+            if (!isLost()) finishedLevel();
             isWon();
         }
         handleEnemyEvent(board.moveEnemies());
@@ -370,16 +404,29 @@ public class ModelImpl implements Model{
         if (event.getResults() == HEALED) {
             player.setHealth(player.getHealth() +1);
         }
+        if (event.getResults() == CollisionEvent.Result.SHIELDED) {
+            if (!(player instanceof ShieldBuff)) {
+                player = new ShieldBuff(player);
+                board.setPlayer(player);
+                System.out.println("Shield activated!");
+            }
+        }
         if (event.getResults() == ATTACKED) {
             MyEnemy target = (MyEnemy)event.getPiece();
             int attackPower = target.getAttackPower();
-            player.setHealth(player.getHealth() - attackPower);
-            MyEnemy enemy = (MyEnemy) event.getPiece();
-            enemy.setHealth(enemy.getHealth() -1);
-            if (!isLost()) {
-                finishedLevel();
+            if (player instanceof ShieldBuff shieldedPlayer && !shieldedPlayer.isUsed()) {
+                shieldedPlayer.markUsed();        // shield absorbs hit
+                player = shieldedPlayer.getUnwrapped();  // unwrap player to base
+                board.setPlayer(player);
+                System.out.println("Shield absorbed the hit!");
+            } else {
+                player.setHealth(player.getHealth() - attackPower);  // no shield: take damage
             }
+
+            // Enemy takes damage, level checks, etc.
+            target.setHealth(target.getHealth() - 1);
             totalScore++;
+            if (!isLost()) finishedLevel();
             isWon();
         }
         handleEnemyEvent(board.moveEnemies());
@@ -409,18 +456,29 @@ public class ModelImpl implements Model{
         if (event.getResults() == HEALED) {
             player.setHealth(player.getHealth() +1);
         }
+        if (event.getResults() == CollisionEvent.Result.SHIELDED) {
+            if (!(player instanceof ShieldBuff)) {
+                player = new ShieldBuff(player);
+                board.setPlayer(player);
+                System.out.println("Shield activated!");
+            }
+        }
         if (event.getResults() == ATTACKED) {
             MyEnemy target = (MyEnemy)event.getPiece();
             int attackPower = target.getAttackPower();
-            player.setHealth(player.getHealth() - attackPower);
-            player = board.getPlayer();
-
-            MyEnemy enemy = (MyEnemy) event.getPiece();
-            enemy.setHealth(enemy.getHealth() -1);
-            if (!isLost()) {
-                finishedLevel();
+            if (player instanceof ShieldBuff shieldedPlayer && !shieldedPlayer.isUsed()) {
+                shieldedPlayer.markUsed();        // shield absorbs hit
+                player = shieldedPlayer.getUnwrapped();  // unwrap player to base
+                board.setPlayer(player);
+                System.out.println("Shield absorbed the hit!");
+            } else {
+                player.setHealth(player.getHealth() - attackPower);  // no shield: take damage
             }
+
+            // Enemy takes damage, level checks, etc.
+            target.setHealth(target.getHealth() - 1);
             totalScore++;
+            if (!isLost()) finishedLevel();
             isWon();
         }
         handleEnemyEvent(board.moveEnemies());
