@@ -304,6 +304,7 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveUp() {
+        updateViews();
         CollisionEvent event = board.moveHero(-1, 0);
         player = board.getPlayer();
         System.out.println("    collision: " + event.getResults());
@@ -315,6 +316,7 @@ public class ModelImpl implements Model{
                 player = new ShieldBuff(player);
                 board.setPlayer(player);
                 System.out.println("Shield activated!");
+                updateViews();
             }
         }
         if (event.getResults() == ATTACKED) {
@@ -356,6 +358,7 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveDown() {
+        updateViews();
         CollisionEvent event = board.moveHero(1, 0);
         player = board.getPlayer();
         System.out.println("    collision: " + event.getResults());
@@ -367,6 +370,7 @@ public class ModelImpl implements Model{
                 player = new ShieldBuff(player);
                 board.setPlayer(player);
                 System.out.println("Shield activated!");
+                updateViews();
             }
         }
         if (event.getResults() == ATTACKED) {
@@ -409,6 +413,7 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveLeft() {
+        updateViews();
         CollisionEvent event = board.moveHero(0, -1);
         System.out.println("    collision: " + event.getResults());
         player = board.getPlayer();
@@ -420,6 +425,7 @@ public class ModelImpl implements Model{
                 player = new ShieldBuff(player);
                 board.setPlayer(player);
                 System.out.println("Shield activated!");
+                updateViews();
             }
         }
         if (event.getResults() == ATTACKED) {
@@ -462,6 +468,7 @@ public class ModelImpl implements Model{
 
     @Override
     public void moveRight() {
+        updateViews();
         CollisionEvent event = board.moveHero(0, 1);
 
         if (event.getResults() == HEALED) {
@@ -472,6 +479,7 @@ public class ModelImpl implements Model{
                 player = new ShieldBuff(player);
                 board.setPlayer(player);
                 System.out.println("Shield activated!");
+                updateViews();
             }
         }
         if (event.getResults() == ATTACKED) {
