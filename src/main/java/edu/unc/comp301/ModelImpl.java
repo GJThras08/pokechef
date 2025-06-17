@@ -247,10 +247,12 @@ public class ModelImpl implements Model{
         }
     }
 
-    public void isLost() {
+    public boolean isLost() {
         if (player.getHealth() <= 0) {
             endGame();
+            return true;
         }
+        return false;
     }
     private void handleEnemyEvent(CollisionEvent event) {
         if (event.getResults() == ATTACKED) {
@@ -296,9 +298,10 @@ public class ModelImpl implements Model{
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
             totalScore++;
-            isLost();
+            if (!isLost()) {
+                finishedLevel();
+            }
             isWon();
-            finishedLevel();
         }
         handleEnemyEvent(board.moveEnemies());
         checkHealth();
@@ -333,10 +336,11 @@ public class ModelImpl implements Model{
             int attackPower = target.getAttackPower();
             player.setHealth(player.getHealth() - attackPower);            MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            if (!isLost()) {
+                finishedLevel();
+            }
             totalScore++;
-            isLost();
             isWon();
-            finishedLevel();
         }
         handleEnemyEvent(board.moveEnemies());
         checkHealth();
@@ -372,10 +376,11 @@ public class ModelImpl implements Model{
             player.setHealth(player.getHealth() - attackPower);
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            if (!isLost()) {
+                finishedLevel();
+            }
             totalScore++;
-            isLost();
             isWon();
-            finishedLevel();
         }
         handleEnemyEvent(board.moveEnemies());
         checkHealth();
@@ -412,10 +417,11 @@ public class ModelImpl implements Model{
 
             MyEnemy enemy = (MyEnemy) event.getPiece();
             enemy.setHealth(enemy.getHealth() -1);
+            if (!isLost()) {
+                finishedLevel();
+            }
             totalScore++;
-            isLost();
             isWon();
-            finishedLevel();
         }
         handleEnemyEvent(board.moveEnemies());
         checkHealth();
