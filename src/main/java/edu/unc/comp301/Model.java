@@ -49,9 +49,12 @@ public interface Model extends Subject {
 
   void setStatus(STATUS status);
 
+  void setPlayerSelect(int i);
+
+  int getPlayerSelect();
 
 
-    enum STATUS {
+  enum STATUS {
     END_GAME,
     IN_PROGRESS,
     GAME_OVER,

@@ -28,6 +28,7 @@ public class ModelImpl implements Model{
     private MyPlayer player;
     //int playerHealth = 10;
     private int totalScore;
+    private int playerSelect;
 
     public ModelImpl(int width, int height) {
         this.width = width;
@@ -101,6 +102,14 @@ public class ModelImpl implements Model{
     @Override
     public void setPlayer(MyPlayer p) {
         this.player = p;
+    }
+
+    public void setPlayerSelect(int playerSelect) {
+        this.playerSelect = playerSelect;
+    }
+
+    public int getPlayerSelect() {
+        return this.playerSelect;
     }
 
 
@@ -312,15 +321,14 @@ public class ModelImpl implements Model{
             MyEnemy target = (MyEnemy)event.getPiece();
             int attackPower = target.getAttackPower();
             if (player instanceof ShieldBuff shieldedPlayer && !shieldedPlayer.isUsed()) {
-                shieldedPlayer.markUsed();        // shield absorbs hit
-                player = shieldedPlayer.getUnwrapped();  // unwrap player to base
+                shieldedPlayer.markUsed();
+                player = shieldedPlayer.getUnwrapped();
                 board.setPlayer(player);
                 System.out.println("Shield absorbed the hit!");
             } else {
-                player.setHealth(player.getHealth() - attackPower);  // no shield: take damage
+                player.setHealth(player.getHealth() - attackPower);
             }
 
-            // Enemy takes damage, level checks, etc.
             target.setHealth(target.getHealth() - 1);
             totalScore++;
             if (!isLost()) finishedLevel();

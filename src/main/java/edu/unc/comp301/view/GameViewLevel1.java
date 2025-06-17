@@ -117,10 +117,12 @@ public class GameViewLevel1 implements FXComponent, Observer{
                 } else if (p == model.getBoard().getPlayer()) {
                     Player player = model.getBoard().getPlayer();
                     if (player instanceof ShieldBuff) {
-                        if (player instanceof MyPlayerGio) {
+                        if (model.getPlayerSelect() == 2) {
+                            iv.setImage(loadCached("zara_shield.png"));
+                        } else if (model.getPlayerSelect() == 1) {
                             iv.setImage(loadCached("gioShield.png"));
-                        } else if (player instanceof MyPlayerZara) {
-                            iv.setImage(loadCached("gioShield.png"));
+                        } else {
+                          iv.setImage(loadCached("gioShield.png"));
                         }
                     } else {
                         iv.setImage(loadCached(p.getResourcePath()));
@@ -247,17 +249,7 @@ public class GameViewLevel1 implements FXComponent, Observer{
             refreshBoard();
             applyLevelStyle(root, model.getLevel());
 
-            for (int r = 0; r < cellViews.length; r++) {
-                for (int c = 0; c < cellViews[0].length; c++) {
-                    Piece piece = model.getBoard().get(new Posn(r, c));
-                    ImageView iv = cellViews[r][c];
-                    if (piece == null) {
-                        iv.setImage(null);
-                    } else {
-                        iv.setImage(loadCached(piece.getResourcePath()));
-                    }
-                }
-            }
+
         });
     }
 

@@ -116,6 +116,7 @@ public class TitleScreenView implements FXComponent, Observer {
                 playerSelection.getChildren().add(playerButtons);
 
                 gioButton.setOnAction(playerE -> {
+                    model.setPlayerSelect(1);
                     model.removeAllViews();
                     model.setPlayer(new MyPlayerGio());
                     pc.startGame();
@@ -127,6 +128,7 @@ public class TitleScreenView implements FXComponent, Observer {
                 });
 
                 zaraButton.setOnAction(playerE -> {
+                    model.setPlayerSelect(2);
                     model.removeAllViews();
                     model.setPlayer(new MyPlayerZara());
                     pc.startGame();
