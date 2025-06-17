@@ -121,27 +121,21 @@ public class ModelImpl implements Model{
             this.totalScore = 0;
 
             curScore = 0;
-            int lvl1_health = 1;
-            int lvl1_attackPower = 1;
 
-            EnemyType lettuce_type = EnemyType.LETTUCE;
-            EnemyType tomato_type = EnemyType.TOMATO;
+            EnemyType lettuceType = EnemyType.LETTUCE;
+            EnemyType tomatoType = EnemyType.TOMATO;
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
-            enemies.add(new MyEnemy(lettuce_type, lvl1_health));
-            enemies.add(new MyEnemy(lettuce_type, lvl1_health));
-            enemies.add(new MyEnemy(tomato_type, lvl1_health));
-            enemies.add(new MyEnemy(tomato_type, lvl1_health));
+            for (int i = 0; i < 2; i++) {
+                enemies.add(MyEnemy.create(1, lettuceType));
+                enemies.add(MyEnemy.create(1, tomatoType));
+            }
 
             ObstacleType tree = ObstacleType.TREE;
-
             ArrayList<MyObstacle> obstacles = new ArrayList<>();
-
-            obstacles.add(new MyObstacle(tree));
-            obstacles.add(new MyObstacle(tree));
-            obstacles.add(new MyObstacle(tree));
-            obstacles.add(new MyObstacle(tree));
-            obstacles.add(new MyObstacle(tree));
+            for (int i = 0; i < 5; i++) {
+                obstacles.add(new MyObstacle(tree));
+            }
 
             ArrayList<HealthBuff> healthBuffs = new ArrayList<HealthBuff>();
             for (int i = 0; i < 3; i++) {
@@ -160,21 +154,16 @@ public class ModelImpl implements Model{
             board = new BoardImpl(width, height);
             requiredScore = 4;
 
-            EnemyType beef = EnemyType.BEEF;
-            MyEnemy evilBeef = new MyEnemy(beef, 2);
-
-            EnemyType buns = EnemyType.BUNS;
-            MyEnemy evilBuns = new MyEnemy(buns, 2);
-
-            EnemyType lettuce = EnemyType.LETTUCE;
-            MyEnemy evilLettuce = new MyEnemy(lettuce, 2);
+            EnemyType beefType = EnemyType.BEEF;
+            EnemyType bunsType = EnemyType.BUNS;
+            EnemyType lettuceType = EnemyType.LETTUCE;
+            EnemyType tomatoType = EnemyType.TOMATO;
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
-            EnemyType tomato_type = EnemyType.TOMATO;
-            enemies.add(evilLettuce);
-            enemies.add(evilBeef);
-            enemies.add(evilBuns);
-            enemies.add(new MyEnemy(tomato_type, 2));
+            enemies.add(MyEnemy.create(2, beefType));
+            enemies.add(MyEnemy.create(2, bunsType));
+            enemies.add(MyEnemy.create(2, lettuceType));
+            enemies.add(MyEnemy.create(2, tomatoType));
 
             ObstacleType snowyTree = ObstacleType.SNOWY_TREE;
             ObstacleType rock = ObstacleType.ROCK;
@@ -207,23 +196,17 @@ public class ModelImpl implements Model{
             board = new BoardImpl(width, height);
             requiredScore = 4;
 
-            EnemyType cinnamon = EnemyType.CINNAMON;
-            MyEnemy evilCinnamon = new MyEnemy(cinnamon, 3);
-
-            EnemyType flour = EnemyType.FLOUR;
-            MyEnemy evilFlour = new MyEnemy(flour, 3);
-
-            EnemyType egg = EnemyType.EGG;
-            MyEnemy evilEgg = new MyEnemy(egg, 3);
-
-            EnemyType sugar = EnemyType.SUGAR;
-            MyEnemy evilSugar = new MyEnemy(sugar, 3);
+            EnemyType cinnamonType = EnemyType.CINNAMON;
+            EnemyType flourType = EnemyType.FLOUR;
+            EnemyType eggType = EnemyType.EGG;
+            EnemyType sugarType = EnemyType.SUGAR;
 
             ArrayList<MyEnemy> enemies = new ArrayList<>();
-            enemies.add(evilCinnamon);
-            enemies.add(evilFlour);
-            enemies.add(evilEgg);
-            enemies.add(evilSugar);
+            enemies.add(MyEnemy.create(3, cinnamonType));
+            enemies.add(MyEnemy.create(3, flourType));
+            enemies.add(MyEnemy.create(3, eggType));
+            enemies.add(MyEnemy.create(3, sugarType));
+
 
             ObstacleType firePit = ObstacleType.FIRE_PIT;
             ObstacleType fireRock = ObstacleType.FIRE_ROCK;

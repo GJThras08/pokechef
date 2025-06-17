@@ -18,8 +18,7 @@ public class ControllerImpl implements Controller {
     model.moveDown();
   }
 
-  public void moveLeft() {
-    model.moveLeft();
+  public void moveLeft() {model.moveLeft();
   }
 
   public void moveRight() {

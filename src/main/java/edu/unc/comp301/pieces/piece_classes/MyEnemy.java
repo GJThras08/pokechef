@@ -7,49 +7,22 @@ import edu.unc.comp301.pieces.*;
 import javax.swing.text.Position;
 
 public class MyEnemy extends APiece implements MovablePiece, Enemy {
-    private int health;
-    private int attackPower;
-    private EnemyType enemyType;
-    private int level;
 
     public MyEnemy() {
-        super("Default Enemy", "/lettuce.png");
-        this.health = 1;
-        this.enemyType = EnemyType.LETTUCE;
-        this.setPosn(null);
+        super("Lettuce", "enemies/lettuce_enemy.png"); // default enemy
     }
 
-    public MyEnemy(EnemyType ingredientType, int level) {
-        super(ingredientType.toString(), ingredientType.getFilePath());
-        this.enemyType = ingredientType;
-        this.setPosn(null);
-
-        switch(level) {
-            case 1 :
-                attackPower = 1;
-                health = 1;
-                break;
-            case 2:
-                attackPower = 2;
-                health = 2;
-                break;
-            case 3:
-                attackPower = 3;
-                health = 3;
-                break;
-        }
+    public MyEnemy(String name, String filepath) {
+        super(name, filepath);
     }
 
-    public void setHealth(int health) {
-        this.health = health;
-    }
-    public int getHealth() {
-        return health;
-    }
-    public int getAttackPower() {return attackPower;}
-
-    public EnemyType getType() {
-        return getType();
+    public static MyEnemy create(int level, EnemyType type) {
+        return switch (level) {
+            case 1 -> new Level1Enemy(type);
+            case 2 -> new Level2Enemy(type);
+            case 3 -> new Level3Enemy(type);
+            default -> throw new IllegalArgumentException("Unsupported level: " + level);
+        };
     }
 
     @Override
@@ -60,5 +33,20 @@ public class MyEnemy extends APiece implements MovablePiece, Enemy {
             return new CollisionEvent(0, CollisionEvent.Result.GAME_OVER, null);
         }
         return new CollisionEvent(0, CollisionEvent.Result.CONTINUE, null);
+    }
+
+    @Override
+    public void setHealth(int health) {
+
+    }
+
+    @Override
+    public int getHealth() {
+        return 0;
+    }
+
+    @Override
+    public int getAttackPower() {
+        return 0;
     }
 }

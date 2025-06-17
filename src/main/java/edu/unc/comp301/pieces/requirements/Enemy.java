@@ -1,3 +1,9 @@
 package edu.unc.comp301.pieces.requirements;
 
-public interface Enemy {}
+public interface Enemy {
+
+    void setHealth(int health);
+    int getHealth();
+    int getAttackPower();
+
+}
