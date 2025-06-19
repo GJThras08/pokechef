@@ -328,7 +328,17 @@ public class ModelImpl implements Model{
                 board.setPlayer(player);
                 System.out.println("Shield absorbed the hit!");
             } else {
-                player.setHealth(player.getHealth() - attackPower);
+                if ((player.getHealth() - attackPower) < 0) {
+                    player.setHealth(0);
+                    endGame();
+                    updateViews();
+                } else {
+                  player.setHealth(player.getHealth() - attackPower);
+                }
+                if (player.getHealth() <= 0) {
+                    endGame();
+                    updateViews();
+                }
             }
 
             target.setHealth(target.getHealth() - 1);
@@ -382,10 +392,19 @@ public class ModelImpl implements Model{
                 board.setPlayer(player);
                 System.out.println("Shield absorbed the hit!");
             } else {
-                player.setHealth(player.getHealth() - attackPower);  // no shield: take damage
+                if ((player.getHealth() - attackPower) < 0) {
+                    player.setHealth(0);
+                    endGame();
+                    updateViews();
+                } else {
+                    player.setHealth(player.getHealth() - attackPower);
+                }
+                if (player.getHealth() <= 0) {
+                    endGame();
+                    updateViews();
+                }
             }
 
-            // Enemy takes damage, level checks, etc.
             target.setHealth(target.getHealth() - 1);
             totalScore++;
             if (!isLost()) finishedLevel();
@@ -437,7 +456,17 @@ public class ModelImpl implements Model{
                 board.setPlayer(player);
                 System.out.println("Shield absorbed the hit!");
             } else {
-                player.setHealth(player.getHealth() - attackPower);  // no shield: take damage
+                if ((player.getHealth() - attackPower) < 0) {
+                    player.setHealth(0);
+                    endGame();
+                    updateViews();
+                } else {
+                    player.setHealth(player.getHealth() - attackPower);
+                }
+                if (player.getHealth() <= 0) {
+                    endGame();
+                    updateViews();
+                }
             }
 
             // Enemy takes damage, level checks, etc.
@@ -491,7 +520,17 @@ public class ModelImpl implements Model{
                 board.setPlayer(player);
                 System.out.println("Shield absorbed the hit!");
             } else {
-                player.setHealth(player.getHealth() - attackPower);  // no shield: take damage
+                if ((player.getHealth() - attackPower) < 0) {
+                    player.setHealth(0);
+                    endGame();
+                    updateViews();
+                } else {
+                    player.setHealth(player.getHealth() - attackPower);
+                }
+                if (player.getHealth() <= 0) {
+                    endGame();
+                    updateViews();
+                }
             }
 
             // Enemy takes damage, level checks, etc.
