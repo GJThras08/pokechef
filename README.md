@@ -9,26 +9,32 @@ Briefly describe your game and its current implementation status for Part 2. Inc
 - A 2–3 sentence summary of the game concept.
   - PokeChef is a top-down Pokemon-like game where you fight ingredients in order to collect them. The goal is to collect enough to create a dish, and then move onto the next level. 
 - What has been implemented so far (e.g., pieces, board logic, collisions).
-  - Pieces, board logic.
+  - All game logic and UI
 
 ---
 
 ## Quickstart Guide
 
-- The player is trying to: *[insert game objective here]*  Fight and collect the ingredients to create dishes.
-- The player can move: *[describe allowed directions/actions]* Up, down, left, and right. 
-- Enemies will stop you by: *[describe enemy behavior]*  Attacking you on collision and taking your health
-- This will happen when an enemy is successful: *[e.g., game over, lose points]*  Start level over
-- Other game mechanics include: *[e.g., buffs, traps, gravity, etc.]* Health potion buff, slow potion nerf
+- The player is trying to: Fight and collect the ingredients to create dishes.
+- The player can move: Up, down, left, and right. 
+- Enemies will stop you by: Attacking you on collision and taking your health
+- This will happen when an enemy is successful: When you lose all your health, you must restart the game
+- Other game mechanics include: Health potion buff, shield buff
 
 ---
 
 ## Known Issues / Incomplete Features
 
-- [ ] Feature not yet implemented: *[e.g., enemy AI pathfinding]*  enemy movement, health and slow potions, player selection, image to show completed meal
-- [ ] Known bug: *[e.g., player occasionally walks through walls]*  cannot start game over at title screen after completing once
-- [ ] Design limitation: *[e.g., treasure only appears in top row for now]* score only shows number for now instead of inventory
+- [ ] Feature not yet implemented: enemy chase
+- [ ] Known bug: n/a
+- [ ] Design limitation: n/a 
 
+---
+
+## Patterns Implemented
+- Decorator pattern for enemies
+- Factory pattern for buffs
+- Observer pattern for overall MVC architecture
 
 ---
 
